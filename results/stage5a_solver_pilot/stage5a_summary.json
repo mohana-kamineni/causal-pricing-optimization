@@ -1,0 +1,80 @@
+{
+  "stage": "Stage 5A Solver Configuration Pilot",
+  "proposed_config": {
+    "time_limit": 5.0,
+    "mip_rel_gap": 0.0005,
+    "presolve": true
+  },
+  "total_wall_sec_cached_fcast": 811.6123267998919,
+  "peak_process_wset_mb": 692.03125,
+  "n_policy_rows": 648,
+  "n_unique_solves": 624,
+  "orig_total_policy_solve_sec": 2115.5382573991083,
+  "prop_total_policy_solve_sec": 767.2079104997683,
+  "orig_status_counts": {
+    "proven_optimal": 389,
+    "infeasible": 240,
+    "feasible_timeout_incumbent": 19
+  },
+  "prop_status_counts": {
+    "proven_optimal": 341,
+    "infeasible": 240,
+    "feasible_timeout_incumbent": 63,
+    "timeout_no_incumbent": 4
+  },
+  "orig_timeout_no_incumbent": 0,
+  "prop_timeout_no_incumbent": 4,
+  "orig_gt_feasible_policies": 125,
+  "prop_gt_feasible_policies": 127,
+  "regret_bounds_check": {
+    "original_60s_1e4": {
+      "n_eligible": 125,
+      "n_neg_L_minus_P": 0,
+      "min_L_minus_P_eur": 10305093.559744837,
+      "n_neg_U_minus_P": 0,
+      "min_U_minus_P_eur": 10317803.028081894
+    },
+    "proposed_5s_5e4": {
+      "n_eligible": 127,
+      "n_neg_L_minus_P": 0,
+      "min_L_minus_P_eur": 10305093.559744835,
+      "n_neg_U_minus_P": 0,
+      "min_U_minus_P_eur": 10317803.028081894
+    }
+  },
+  "one_full_rep_4scen_e2e_sec": 1377.3527224730933,
+  "one_full_rep_4scen_cached_fcast_sec": 806.8745508730644,
+  "projections": [
+    {
+      "replications_R": 5,
+      "total_scenario_reps": 20,
+      "e2e_reusing_stage2c_hours": 1.9129898923237407,
+      "e2e_fits_4h_cap": true,
+      "opt_eval_only_cached_forecasts_hours": 1.1206590984348117,
+      "cached_fcast_fits_4h_cap": true,
+      "fresh_from_scratch_incl_stage2c_hours": 2.0517454434376234,
+      "fresh_fits_4h_cap": true
+    },
+    {
+      "replications_R": 10,
+      "total_scenario_reps": 40,
+      "e2e_reusing_stage2c_hours": 3.8259797846474815,
+      "e2e_fits_4h_cap": true,
+      "opt_eval_only_cached_forecasts_hours": 2.2413181968696234,
+      "cached_fcast_fits_4h_cap": true,
+      "fresh_from_scratch_incl_stage2c_hours": 4.103490886875247,
+      "fresh_fits_4h_cap": false
+    },
+    {
+      "replications_R": 20,
+      "total_scenario_reps": 80,
+      "e2e_reusing_stage2c_hours": 7.651959569294963,
+      "e2e_fits_4h_cap": false,
+      "opt_eval_only_cached_forecasts_hours": 4.482636393739247,
+      "cached_fcast_fits_4h_cap": false,
+      "fresh_from_scratch_incl_stage2c_hours": 8.206981773750494,
+      "fresh_fits_4h_cap": false
+    }
+  ],
+  "persistence_sec": 0.49445070000365376
+}

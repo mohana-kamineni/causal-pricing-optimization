@@ -1,0 +1,316 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\title{Causal Price Elasticity Estimation and Constrained Discount Optimisation Across Products and Markets}
+
+\author{
+\IEEEauthorblockN{Mohana Chowdary Kamineni}
+\IEEEauthorblockA{Independent Computational Research -- December 2026\\
+Repository: \texttt{causal-pricing-optimization} (Synthetic Benchmark Study)}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Promotional pricing across multi-market product portfolios couples two distinct statistical challenges: biased price-elasticity estimation under confounding and demand retransformation errors under regime shifts. Both errors propagate into mixed-integer linear programmes (MILPs) governing discrete quarterly discount ladders. Using a prospectively specified synthetic automotive pricing panel benchmark (36--500 products, 20--40 markets, 6 customer segments, 8 future discount tiers), we investigate causal estimation accuracy (RQ1), constrained policy regret (RQ2), and sparse MILP solver scalability (RQ3). Across 3,600 causal estimator fits spanning scenarios S1--S4 (900 fits per scenario), under nonlinear confounding (S3) market-grouped 5-fold Double/Debiased Machine Learning (DoubleML PLR) reduces structural PLR mean absolute error (MAE) by 89.73\% relative to rank-aware Adjusted OLS (0.1159 vs.\ 1.1284) and by 85.95\% relative to Naive OLS (0.8248), winning in 50/50 and 49/50 replications respectively, while retaining \(+0.1056\) finite-sample bias and 86.33\% marginal \(t_{19}\) interval coverage (an 8.67 percentage-point shortfall below 95\%). Rank-aware Adjusted OLS remains most accurate in randomised (S1) and linearly confounded (S2) settings, whereas all observables-only estimators incur 0\% structural coverage under unobserved confounding (S4). Across 3,720 policy and oracle evaluations (20 instances), shared-segment box-interval robustness (P3) increases ground-truth constraint feasibility under Controlled-demand Loose-regime settings from 65.0\% to 96.7\% (Basic) and from 36.7\% to 80.0\% (Coupled), while DoubleML achieves 18.11M~EUR (\(\pm 3.16\text{M}\)~EUR replication-block MCSE) lower conditional regret than Adjusted OLS on jointly feasible Controlled Loose cells. Under unobserved S4 confounding, operational demand under-prediction drives 0/540 ground-truth feasibility despite relatively accurate estimation of the observational PLR target. Finally, across 108 scalability runs using compressed sparse column (CSC) matrices in HiGHS, the less-coupled Basic MILP terminates optimal within configured solver tolerances on all 18/18 Scale-L instances (160,000 binary variables; 11.46--25.23\,s mean solve duration; 638.77\,MB peak working set), whereas cross-product Coupled constraints return 0/18 incumbents at Scale-L.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Causal price elasticity, Double/Debiased Machine Learning, predict-then-optimise, mixed-integer linear programming, interval-robust optimisation, sparse constraint matrices.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Promotional pricing across broad vehicle portfolios requires mapping observational sales panels into discrete quarterly discount schedules that satisfy inventory bounds, budget envelopes, contribution margin floors, price-ladder coherence, and fleet emissions targets. In European direct-sales agency distribution and regulatory settings, such as passenger-car fleet CO\(_2\) compliance under Regulation (EU) 2019/631 as amended by Regulation (EU) 2023/851~\cite{eu2019_631}, discounting alters unit contribution margins alongside fleet powertrain composition. Whilst public EU legislation informs our constraint structure, all vehicle catalogues, prices, unit costs, elasticities, demand parameters, and budgets in this study are \textbf{synthetic research assumptions} constructed solely for reproducible computational benchmarking.
+
+Two methodological limitations motivate an integrated evaluation. First, historical promotional discounts respond to market demand conditions, inventory pressure, and unobserved shocks. Parametric ordinary least squares (OLS) and fixed-effects specifications suffer functional-form or omitted-variable bias, occasionally yielding wrong-signed or extreme elasticities. Second, standard predict-then-optimise workflows assess econometric models purely via point-estimation error or embed point elasticities deterministically into mathematical programmes~\cite{elmachtoub2022,ferreira2016}. Doing so overlooks how sampling uncertainty in elasticity estimates and log-scale demand retransformation errors~\cite{duan1983} affect hard operational constraints.
+
+We evaluate the full estimation-to-optimisation pipeline through three research questions specified in a version-controlled research protocol:
+\begin{itemize}
+\item \textbf{RQ1 (Causal Estimation):} How does market-grouped DoubleML PLR compare against Naive and rank-aware Adjusted OLS in estimation error and cluster-robust confidence interval coverage across randomised (S1), linear (S2), nonlinear (S3), and unobserved (S4) confounding regimes?
+\item \textbf{RQ2 (Constrained Policy Regret):} How do estimation bias, chronological forecast error, segment elasticity pooling, and shared-segment box-interval robustness (P1--P3) affect ground-truth constraint feasibility and structural expected profit regret against heterogeneous and segment oracles?
+\item \textbf{RQ3 (Large-Scale MILP Tractability):} Across portfolio sizes up to 500 products \(\times\) 40 markets \(\times\) 8 discount tiers (160,000 binary variables), where do sparse Basic and Coupled MILP formulations remain solver-tractable inside open-source HiGHS under bounded memory?
+\end{itemize}
+
+\section{Related Work and Methodological Context}
+Our econometric framework builds on Robinson's semiparametric partialling-out score~\cite{robinson1988} and Double/Debiased Machine Learning (DML)~\cite{chernozhukov2018,bach2022}, which achieve \(\sqrt{N}\)-consistent causal inference when Neyman-orthogonal scores are paired with cross-fitting and gradient-boosted nuisance learners~\cite{pedregosa2011}. Because weekly residuals exhibit intra-market persistence, row-level random splitting induces cross-fold leakage~\cite{chiang2022}. We therefore apply market-grouped 5-fold cross-fitting and Student-\(t_{G-1}\) cluster-robust inference~\cite{cameron2015}, explicitly noting that \(G=20\) markets remains within the small-cluster regime. Unlike equilibrium discrete-choice demand systems such as Berry, Levinsohn, and Pakes~\cite{berry1995}, our partial-linear log-demand model isolates own-price elasticities without cross-price cannibalisation.
+
+Operational quarterly planning requires retransforming predicted log baseline demand back to physical unit volumes. Duan's nonparametric smearing~\cite{duan1983} corrects Jensen retransformation bias without imposing normality. On the decision layer, revenue management and retail pricing systems routinely pair statistical demand models with discrete price-ladder MILPs~\cite{bitran2003,ferreira2016}, whilst Elmachtoub and Grigas~\cite{elmachtoub2022} establish that statistical prediction loss does not align monotonically with constrained decision regret. Drawing on robust optimisation~\cite{bental2009} and Bertsimas and Sim's price of robustness~\cite{bertsimas2004}, we construct tractable box-interval counterparts on mixed-sign constraints and benchmark sparse compressed sparse column (CSC) matrix solving in HiGHS~\cite{huangfu2018} via SciPy~\cite{virtanen2020}.
+
+\section{Synthetic Panel Data-Generating Process}
+We generate a synthetic panel indexed by product \(i \in \{1,\dots,P\}\), market \(m \in \{1,\dots,M\}\), customer segment \(s(i) \in \{1,\dots,6\}\) (\textit{Compact, Midsize\_Sedan, Executive\_Sedan, Compact\_SUV, Midsize\_SUV, BEV\_Flagship}), and week \(w \in \{1,\dots,W\}\). Under the \texttt{Fallback-Mid} tier, \(P=36\) (6 products per segment across 18 related base/high trim pairs), \(M=20\), historical length \(W_{\text{hist}}=104\) weeks (74,880 total rows, providing 12,480 observations per segment fit across \(6 \times 20 \times 104\)), and the future planning horizon spans \(W_{\text{fut}}=13\) weeks. Products carry fixed list price \(P^0_i\), unit cost \(C_i\), baseline margin ratio \(m_{0i} = (P^0_i - C_i)/P^0_i\), powertrain class (ICE, PHEV, or BEV), and synthetic WLTP-scale emissions \(e_i\) (0.0\,g/km for BEV, \([28.0, 44.0]\)\,g/km for PHEV, and \([132.0, 205.0]\)\,g/km for ICE, encoded via EV score \(w_{i,2} \in \{0.0, 0.5, 1.0\}\)).
+
+Weekly elasticity heterogeneity varies across products, markets, and weekly covariates:
+\begin{equation}
+\beta_{imw} = \min\!\big(-0.50,\; \bar{\beta}_{s(i)} + \delta_i^{\text{prod}} + \delta_m^{\text{mkt}} + \delta_{s(i)}^x(X_{imw})\big),
+\label{eq:beta_het}
+\end{equation}
+where zero-sum random deviations satisfy \(\sigma_{\text{prod}}=0.14\) within segments and \(\sigma_{\text{mkt}}=0.10\) across markets, and covariate drift is \(\delta_{s(i)}^x(X_{imw}) = 0.10\, x^{(1)}_{mw} - 0.08\, w_{i,2} w_{m,3}\). Historical sales follow an uncensored log-normal outcome equation with Jensen offset \(-\frac{1}{2}\sigma_\epsilon^2\) (\(\sigma_\epsilon^2 = 0.0110\) across clustered shocks \(\epsilon_{imw} = u_{im} + \nu_{mw} + \xi_{imw}\)):
+\begin{equation}
+\begin{split}
+y_{imw} &= \ln \mu_{imw}^{0,\text{true}} + \beta_{imw}\,\tau_{imw} - \frac{1}{2}\sigma_\epsilon^2 + \epsilon_{imw}, \\
+Y_{imw} &= \exp(y_{imw}),
+\end{split}
+\label{eq:dgp_demand}
+\end{equation}
+ensuring structural expected demand \(\mathbb{E}[Y_{imw}(d) \mid \mathcal{F}_{imw}^{\text{truth}}] = \mu_{imw}^{0,\text{true}}(1 - d)^{\beta_{imw}}\); no Tobit sales censoring is applied. By contrast, historical promotional discounts are \emph{continuous and doubly clipped}:
+\begin{equation}
+d_{imw} = \text{clip}\!\big(1 - \exp(\tilde{\tau}_{imw}),\; 0.00,\; 0.20\big), \quad \tau_{imw} = \ln(1 - d_{imw}),
+\end{equation}
+where \(\tilde{\tau}_{imw} = m_0^{\text{lat}}(X_{imw}) + \psi_D U_{imw} + \eta^{\tau}_{imw}\), \(\eta^{\tau}_{imw} \sim \mathcal{N}(0, 0.030^2)\), and \(X_{imw}\) collects persistent market/product features (excluding market one-hot indicators), stationary AR(1) states, lifecycle age \(x_{\text{age}}\), seasonal harmonics, and scaled week index. Four confounding scenarios govern \((\mu^{0,\text{true}}, d)\): \textbf{S1} (randomised, constant \(m_0^{\text{lat}}\), linear \(g_Y\)), \textbf{S2} (linear observed confounding), \textbf{S3} (nonlinear outcome \(g_Y^{\text{nl}}\) and nonlinear \(m_0^{\text{lat}}\)), and \textbf{S4} (same observables as S3 plus latent \(U_{imw} \sim \mathcal{N}(0,1)\) with \(\psi_Y=+0.25, \psi_D=-0.04\)). Hierarchical \texttt{SeedSequence} spawning guarantees independent stochastic streams across every \((\text{tier}, \text{scenario}, \text{replication})\) instance.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_architecture.png}
+\caption{End-to-end architecture connecting synthetic DGP generation (S1--S4), causal estimation (M1--M3), chronological demand forecasting with validation-residual Duan smearing, sparse CSC constrained MILP solving (Basic vs.\ Coupled; P1--P3), and structural oracle evaluation.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Causal Estimands, Estimators, and Inference}
+Under segment-stratified estimation (\(s \in \{1,\dots,6\}\)), we distinguish three ground-truth estimands defined over historical weeks: the unweighted average partial effect \(\theta_s^{\text{APE}} = \mathbb{E}[\beta_{imw} \mid s]\), the treatment-variance-weighted structural PLR parameter,
+\begin{equation}
+\theta_s^{\text{PLR, struct}} = \frac{\mathbb{E}\big[\bar{\beta}(X)\,\text{Var}(\tau \mid X) \;\big|\; s(i)=s\big]}{\mathbb{E}\big[\text{Var}(\tau \mid X) \;\big|\; s(i)=s\big]},
+\label{eq:theta_plr}
+\end{equation}
+and the observational PLR limit \(\theta_s^{\text{PLR, obs}}\), which adds \(\psi_Y\text{Cov}(U,\tau\mid X)\) to the numerator in S4. Note that \(\theta_s^{\text{PLR, struct}}\) and \(\theta_s^{\text{APE}}\) need not coincide even when conditional unconfoundedness holds (S1--S3): covariate variation in \(\bar{\beta}(X)\) interacts with heterogeneous \(\text{Var}(\tau \mid X)\) induced by nonlinear propensities and \([0, 0.20]\) continuous treatment censoring. All conditional moments under clipping are evaluated analytically (S1--S3) or via 41-point Gauss--Hermite quadrature (S4).
+
+Three estimators fit segment coefficients \(\hat{\theta}_s\) alongside market-cluster sandwich standard errors and unmodified marginal \(95\%\) Student-\(t_{19}\) intervals:
+\begin{enumerate}
+\item \textbf{M1 (Naive OLS):} Regresses \(\ln Y_{imw}\) on \(\tau_{imw}\) and intercept within segment \(s\).
+\item \textbf{M2 (Rank-Aware Adjusted OLS):} Includes linear covariates \(X_{imw}\) and within-segment product fixed effects (excluding market dummies). Because lifecycle age \(x_{\text{age}}\) is collinear with scaled week, product dummies, and intercept inside stationary training windows, singular-value rank detection (relative tolerance \(10^{-10}\)) followed by priority-ordered two-pass Classical Gram--Schmidt orthogonalisation deterministically retains the intercept and removes redundant nuisance columns (such as \(x_{\text{age}}\)) while preserving the nuisance column space, followed by reduced-QR Frisch--Waugh--Lovell residualisation.
+\item \textbf{M3 (Market-Grouped DoubleML PLR):} Minimises Robinson's orthogonal score~\cite{robinson1988,chernozhukov2018}:
+\begin{equation}
+\begin{split}
+\hat{\psi}(W; \theta_s, \hat{\eta}_s) &= \big(\tau_{imw} - \hat{m}_s(X_{imw})\big) \\
+&\quad \times \Big(y_{imw} - \hat{\ell}_s(X_{imw}) - \theta_s\big(\tau_{imw} - \hat{m}_s(X_{imw})\big)\Big),
+\end{split}
+\label{eq:plr_score}
+\end{equation}
+where nuisance learners \(\hat{\ell}, \hat{m}\) use \texttt{HistGradientBoostingRegressor} (\texttt{max\_iter=150}, \texttt{max\_depth=5}, \texttt{learning\_rate=0.05}, \texttt{min\_samples\_leaf=30}, \texttt{l2\_regularization=1.0}) inside 5-fold market-grouped cross-fitting (\texttt{cluster\_cols='market\_id'}).
+\end{enumerate}
+Marginal confidence intervals \(\text{CI}^{\text{stat}}_{s,0.95}\) are preserved unaltered for statistical coverage diagnostics. Separately, MILP policy inputs intersect \(\text{CI}^{\text{stat}}_{s,0.95}\) with the economic bounds \(\mathcal{E}_{\text{adm}} = [-10.0, -0.05]\) and clip point inputs \(\text{clip}(\hat{\theta}_s, -10.0, -0.05)\), distinguishing strictly positive sign violations (\(\hat{\theta}_s \ge 0\)) from negative upper-bound violations (\(-0.05 < \hat{\theta}_s < 0\)). Notice that \(\prod_{s=1}^6 \text{CI}^{\text{stat}}_{s,0.95}\) is a Cartesian product of six marginal intervals, \emph{not} a simultaneous \(95\%\) joint confidence region.
+
+\section{Chronological Forecasting and Duan Smearing}
+Planning quarter demand prediction isolates strict chronological windows: under \texttt{Fallback-Mid}, historical weeks \(w \le 78\) form the training window (fitted with training-window elasticities \(\hat{\varepsilon}_s^{\text{val}}\)), rolling validation spans \(w \in \{79,\dots,104\}\) from origins \(w_0 \in \{78, 85, 91\}\) across horizons \(h \in \{1,\dots,13\}\), and final forecasting refits the winning model on \(w \le 104\) with full-history \(\hat{\varepsilon}_s^{\text{full}}\) to predict \(Q^* = \{105,\dots,117\}\). Historical discounts are residualised as \(\tilde{y}^0_{imw} = y_{imw} - \hat{\varepsilon}_{s(i)}^{\text{econ}}\tau_{imw}\).
+
+Three models compete by rolling-validation WAPE: \textbf{F1} (Trailing 13-week Seasonal Mean with year-ago seasonal anomaly adjustment), \textbf{F2} (Panel Ridge, \(\alpha = 10.0\), with standardised numeric features and product/segment one-hot encodings), and \textbf{F3} (Direct Horizon \texttt{HistGradientBoostingRegressor}, \texttt{max\_depth=6}). Crucially, Duan smearing multipliers~\cite{duan1983} are computed strictly from \emph{out-of-sample rolling-validation residuals} \(r_{im,w_0,h} = \tilde{y}^0_{im,w_0+h} - \hat{y}^0_{im,w_0+h}\) rather than in-sample training residuals:
+\begin{equation}
+\hat{\phi}_h = \frac{1}{|V_h|}\sum_{(i,m,w_0)\in V_h} \exp\!\big(\text{clip}(r_{im,w_0,h},\, -5.0,\, 5.0)\big),
+\label{eq:duan_cv}
+\end{equation}
+defaulting to \(\hat{\phi}_h = 1.0\) if \(|V_h| < 10\), with final log predictions bounded to \([-20.0, 20.0]\) before summing \(\hat{\mu}^0_{im,Q^*} = \sum_{h=1}^{13}\hat{\phi}_h \exp(\hat{y}^0_{im,w_0+h})\). Across 80 operational runs in Stage 5B, rolling CV selected F3 in 60 runs, F1 in 16 runs, and F2 in 4 runs.
+
+\section{Constrained Discount MILP, Robustness, and Oracles}
+Given quarterly baseline demand \(\hat{\mu}^0_{im,Q^*}\) and discrete future discount ladder \(d_k \in \{0.00, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.15\}\) (\(k \in \{0,\dots,7\}\)), each tier implies effective selling price \(p_{imk} = P_i^0(1-d_k)\), unit contribution margin \(m_{imk} = p_{imk} - C_i\), and constant-elasticity expected policy demand under scalar elasticity \(\theta\):
+\begin{equation}
+\hat{q}_{imk}(\theta) = \hat{\mu}^0_{im,Q^*}\,(1 - d_k)^{\theta}.
+\label{eq:milp_demand}
+\end{equation}
+Binary decisions \(z_{imk} \in \{0,1\}\) satisfy one-hot selection \(\sum_k z_{imk}=1\) and hard variable-eligibility filtering (\(z_{imk}=0\) whenever \(m_{imk} < 0.08\,P_i^0\)), maximising total expected quarterly contribution profit:
+\begin{equation}
+\max_{z \in \{0,1\}^{P\times M\times K}} \sum_{i=1}^{P}\sum_{m=1}^{M}\sum_{k=0}^{K-1} \pi_{imk}\,z_{imk},
+\label{eq:milp_obj}
+\end{equation}
+where \(\pi_{imk} = m_{imk}\,\hat{q}_{imk}(\hat{\varepsilon}^{\text{econ}}_{s(i)})\) for P1, \(m_{imk}\,\hat{q}_{imk}(\hat{\varepsilon}^{\text{econ}}_{s(i),U})\) for P2, and worst-case \(\min\!\big(m_{imk}\,q^{\text{low}}_{imk},\; m_{imk}\,q^{\text{high}}_{imk}\big)\) for P3. Matrices are assembled directly in SciPy CSC format using \(10^{-6}\) monetary, \(10^{-3}\) unit, and \(10^{-3}\) price-gap scaling and solved with HiGHS~\cite{huangfu2018}.
+
+\begin{table*}[t]
+\centering
+\caption{Stage 2C Causal Elasticity Results Across 50 Independent Replications per Scenario (Fallback-Mid, \(n=300\) Fits/Cell)}
+\label{tab:rq1_summary}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Scenario} & \textbf{Estimator} & \textbf{Struct.\ MAE} & \textbf{MCSE} & \textbf{Bias} & \textbf{Pooled RMSE} & \textbf{Rep.\ RMSE} & \textbf{Struct.\ Cov.} & \textbf{Obs.\ MAE (Cov.)} & \textbf{Viols} \\
+\midrule
+S1 (RCT)        & M1 Naive OLS     & 0.1220 & 0.0052 & +0.0070 & 0.1520 & 0.1452 & 95.67\% & 0.1220 (95.67\%) & 0/300 \\
+                & M2 Adjusted OLS  & \textbf{0.0339} & 0.0013 & -0.0005 & \textbf{0.0435} & \textbf{0.0421} & 95.67\% & 0.0339 (95.67\%) & 0/300 \\
+                & M3 DoubleML PLR  & 0.0739 & 0.0028 & +0.0103 & 0.0947 & 0.0911 & 95.67\% & 0.0739 (95.67\%) & 0/300 \\
+\midrule
+S2 (Linear)     & M1 Naive OLS     & 0.2371 & 0.0260 & +0.1430 & 0.3191 & 0.2635 & 95.67\% & 0.2371 (95.67\%) & 0/300 \\
+                & M2 Adjusted OLS  & \textbf{0.0336} & 0.0015 & -0.0031 & \textbf{0.0425} & \textbf{0.0406} & \textbf{97.67\%} & 0.0336 (97.67\%) & 0/300 \\
+                & M3 DoubleML PLR  & 0.0717 & 0.0031 & +0.0290 & 0.0909 & 0.0874 & 96.67\% & 0.0717 (96.67\%) & 0/300 \\
+\midrule
+S3 (Nonlinear)  & M1 Naive OLS     & 0.8248 & 0.0548 & -0.8156 & 0.9290 & 0.8506 & 57.33\% & 0.8248 (57.33\%) & 0/300 \\
+                & M2 Adjusted OLS  & 1.1284 & 0.0234 & +1.1284 & 1.1443 & 1.1326 & 0.00\%  & 1.1284 (0.00\%)  & 2/300 \\
+                & M3 DoubleML PLR  & \textbf{0.1159} & 0.0044 & \textbf{+0.1056} & \textbf{0.1356} & \textbf{0.1317} & \textbf{86.33\%} & 0.1159 (86.33\%) & 0/300 \\
+\midrule
+S4 (Unobserved) & M1 Naive OLS     & 3.8411 & 0.0261 & -3.8411 & 3.8475 & 3.8431 & 0.00\%  & 0.3854 (67.00\%) & 0/300 \\
+                & M2 Adjusted OLS  & 3.0614 & 0.0146 & -3.0614 & 3.0640 & 3.0623 & 0.00\%  & 1.1589 (0.00\%)  & 0/300 \\
+                & M3 DoubleML PLR  & 4.0856 & 0.0043 & -4.0856 & 4.0861 & 4.0860 & 0.00\%  & \textbf{0.1354} (58.67\%) & 0/300 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Formulations, Calibration, and Shared-Segment Interval Robustness}
+All right-hand-side constraint limits are calibrated strictly from observable calibration-quarter sales (\(w \in \{92,\dots,104\}\) under Loose [L], Moderate [M], and Tight [T] multipliers). The less-coupled \textbf{Basic MILP} enforces global, per-market, and per-segment discount spend budgets, global per-product inventory limits, and a 16\% portfolio margin ratio floor. The \textbf{Coupled MILP} adds per-market BEV sales-share floors (counting \(\text{powertrain}=\text{BEV}\)), a fleet-wide sales-weighted CO\(_2\) emissions ceiling across all ICE, PHEV, and BEV units, and pairwise trim price-gap corridors \([0.65, 1.45](P_{i_2}^0 - P_{i_1}^0)\).
+
+Policies differ in how they consume economically bounded segment uncertainty \(\mathcal{U}_s^{\text{econ}} = [\hat{\varepsilon}_{s,L}^{\text{econ}}, \hat{\varepsilon}_{s,U}^{\text{econ}}] \subseteq [-10.0, -0.05]\): \textbf{P1} uses point \(\hat{\varepsilon}_s^{\text{econ}}\); \textbf{P2} sets both objective and constraints to upper endpoint \(\hat{\varepsilon}_{s,U}^{\text{econ}}\) (profit-conservative under positive unit margins, without constraint robustness); \textbf{P3} retains conservative \(\hat{\varepsilon}_{s,U}^{\text{econ}}\) in the objective while assigning \(q^{\text{low}}_{imk} = \hat{\mu}^0_{im,Q^*}(1-d_k)^{\hat{\varepsilon}_{s,U}^{\text{econ}}}\) vs.\ \(q^{\text{high}}_{imk} = \hat{\mu}^0_{im,Q^*}(1-d_k)^{\hat{\varepsilon}_{s,L}^{\text{econ}}}\) by coefficient sign in constraints. Because positive- and negative-coefficient items within segment \(s\) cannot simultaneously realise opposite endpoints of one shared scalar parameter, this element-wise rule yields a tractable \emph{conservative inner approximation} of the robust feasible set~\cite{bental2009,bertsimas2004}. Critically, P3 accounts only for shared segment-coefficient sampling uncertainty inside \(\prod_s \mathcal{U}_s^{\text{econ}}\); it provides no protection against demand forecast error, omitted-variable bias, or individual product-market heterogeneity.
+
+To separate elasticity uncertainty from forecasting error across downstream evaluations, we execute three distinct tracks:
+\begin{itemize}
+\item \textbf{Controlled Track:} Combines each estimator's \(\hat{\varepsilon}_s^{\text{econ}}\) (or \(\mathcal{U}_s^{\text{econ}}\)) with the evaluation-only true structural quarterly baseline \(\mu_{im,Q^*}^{0,\text{true}} = \sum_{w \in Q^*}\mu_{imw}^{0,\text{true}}\), isolating elasticity estimation and uncertainty-policy effects.
+\item \textbf{Shared-Baseline Track:} Combines every estimator's \(\hat{\varepsilon}_s^{\text{econ}}\) with a single common operational forecast \(\hat{\mu}_{im,Q^*}^0\) generated from M3 DoubleML historical elasticities, isolating policy sensitivity under operational demand predictions.
+\item \textbf{Estimator-Specific Track:} Uses each estimator's own historical elasticities across training discount-stripping, rolling-validation model selection/smearing, forecasting \(\hat{\mu}_{im,Q^*}^0\), and MILP coefficient assembly.
+\end{itemize}
+
+\subsection{Oracles, Structural Regret, and Verified Bounds}
+Independent ground-truth evaluation checks policy feasibility and computes deterministic \emph{structural expected profit} \(P = V(z)\) (distinct from single-draw realised stochastic sales) against two oracles sharing identical calibration RHS limits:
+\begin{align}
+q_{imk}^{\text{het}} &= \sum_{w \in Q^*} \mu_{imw}^{0,\text{true}}\,(1 - d_k)^{\beta_{imw}}, \\
+q_{imk}^{\text{seg}} &= \left(\sum_{w \in Q^*} \mu_{imw}^{0,\text{true}}\right)(1 - d_k)^{\theta_{s(i)}^{\text{APE, hist}}}.
+\end{align}
+Let \(L = \hat{V}_{\text{het}}\) denote the heterogeneous oracle's HiGHS incumbent profit (within MIP-gap tolerance \(\epsilon_{\text{gap}}\)) and \(U = \hat{V}^{\text{dual}}_{\text{het}}\) denote HiGHS's global dual upper bound, so the true global optimum satisfies \(L \le V^*_{\text{het}} \le U\). On every jointly ground-truth feasible policy, exact optimal regret satisfies the general mathematical guarantee:
+\begin{equation}
+\max(0,\, L - P) \;\le\; \text{optimal\_regret} \;\le\; U - P,
+\label{eq:regret_interval}
+\end{equation}
+where \(\text{optimal\_regret} = V^*_{\text{het}} - P\). Because a time-limited or tolerance-stopped oracle incumbent satisfies \(L \le V^*_{\text{het}}\), a feasible policy is not mathematically guaranteed to earn lower profit than \(L\) (\(L - P\) may be negative in general), necessitating the \(\max(0, L - P)\) bound. Conditional regret excludes all infeasible cells without zero-imputation.
+
+\section{Experimental Protocol and Computational Adjustments}
+Three prospectively documented computational adjustments kept all stages tractable inside single-workstation resource limits:
+\begin{enumerate}
+\item \textbf{Stage 2C:} Selected \texttt{Fallback-Mid} (36 products, 20 markets, 104 historical weeks, 5 folds, \texttt{n\_rep=1}, \(R=50\) replications \(\times 4\) scenarios = 3,600 fits) after \texttt{Main (n\_rep=1)} exceeded the protocol's 45\,s DML pilot threshold.
+\item \textbf{Stage 5B:} Reduced Stage 5 replications from \(R=20\) to \(R=5\) (20 independently seeded instances across S1--S4, grouped into five cross-scenario replication-index blocks for pooled paired policy comparisons rather than treating policy cells as independent replications) with uniform \texttt{mip\_rel\_gap = 5e-4} and \texttt{time\_limit = 5.0\,s} (3,120 unique MILP solves expanding to 3,720 rows across L, M, and T regimes).
+\item \textbf{Stage 6:} Swept 108 synthetic scalability instances across Scale-XS (\(36\times 20\), 5,760 vars), Scale-S (\(100\times 20\), 16,000 vars), Scale-M (\(250\times 30\), 60,000 vars), and Scale-L (\(500\times 40\), 160,000 vars) under Regime M, policy mode P1, and single-threaded execution (\texttt{OMP\_NUM\_THREADS=1}).
+\end{enumerate}
+
+\section{Results --- RQ1: Causal Elasticity Estimation}
+Table~\ref{tab:rq1_summary} and Figs.~\ref{fig:rq1_err}--\ref{fig:rq1_cov} summarise all 3,600/3,600 Stage 2C fits (0\% failure rate; cumulative elapsed runtime 4,995.20\,s / 83.25\,min across 200 scenario-replications).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rq1_estimation_error.png}
+\caption{Stage 2C structural PLR elasticity estimation MAE (\(\pm 1.96\) MCSE across 50 replications) by scenario and estimator.}
+\label{fig:rq1_err}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig_rq1_ci_coverage.png}
+\caption{Empirical 95\% marginal Student-\(t_{19}\) structural coverage across scenarios S1--S4 (\(R=50\)).}
+\label{fig:rq1_cov}
+\end{figure}
+
+Under nonlinear confounding (S3), DoubleML PLR (M3) lowers structural MAE by \textbf{89.73\%} vs.\ Adjusted OLS (0.1159 vs.\ 1.1284; paired difference \(-1.0125 \pm 0.0237\) MCSE, lower in \textbf{50/50 = 100\%} of replications) and by \textbf{85.95\%} vs.\ Naive OLS (0.8248; paired difference \(-0.7089 \pm 0.0549\) MCSE, lower in \textbf{49/50 = 98\%} of replications). By contrast, under randomised S1 and linear S2 settings, rank-aware Adjusted OLS achieves lower MAE (0.0339 and 0.0336) and 95.67\%--97.67\% coverage, confirming that tree cross-fitting incurs finite-sample variance when linear parametric controls are exact.
+
+Notably, M3 does not completely eliminate nonlinear bias in S3: residual positive smoothing bias (\(+0.1056\), pooled RMSE 0.1356, replication-mean RMSE 0.1317) paired with nuisance \(R^2_Y = 0.8038\) and \(R^2_D = 0.3776\) depresses S3 coverage to 86.33\% (an \textbf{8.67 percentage-point shortfall} below nominal 95\%). Adjusted OLS fails in S3 (0.00\% coverage) and generates 2/300 (0.67\%) economic violations above \(-0.05\) in segment \textit{Executive\_Sedan}: one positive sign violation (replication 2, \(\hat{\theta} = +0.1187\)) and one negative bound violation (replication 15, \(\hat{\theta} = -0.0369\)), whereas M3 has 0/300 violations. Under unobserved confounding (S4), structural identification breaks down for all observables-only estimators (0\% coverage), while M3 tracks the observational PLR target \(\theta_s^{\text{PLR, obs}}\) closely (MAE 0.1354 vs.\ M2 MAE 1.1589).
+
+\begin{table*}[t]
+\centering
+\caption{Stage 5B Regime L Ground-Truth Feasibility and Conditional Structural Profit Regret (\(n=60\) Cells/Row, Synthetic Data)}
+\label{tab:rq2_summary}
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Evaluation Track} & \textbf{Formulation} & \textbf{Policy Mode} & \textbf{Opt.\ Input Feas.} & \textbf{GT Feasible} & \textbf{Cond.\ Mean Regret (M~EUR)} & \textbf{Cond.\ Rel.\ Regret (\%)} \\
+\midrule
+Controlled (True Baseline) & Basic   & P1 Nominal     & 60/60 & 39 (65.0\%) & 104.45 & 1.42\% \\
+                           & Basic   & P2 Conserv.    & 60/60 & 44 (73.3\%) & 106.28 & 1.47\% \\
+                           & Basic   & P3 Robust      & 60/60 & \textbf{58 (96.7\%)} & \textbf{81.15}  & \textbf{1.14\%} \\
+                           & Coupled & P1 Nominal     & 60/60 & 22 (36.7\%) & 51.21  & 0.70\% \\
+                           & Coupled & P2 Conserv.    & 60/60 & 28 (46.7\%) & 56.09  & 0.82\% \\
+                           & Coupled & P3 Robust      & 60/60 & \textbf{48 (80.0\%)} & \textbf{50.54}  & \textbf{0.74\%} \\
+\midrule
+Shared-Baseline (M3 Fcast) & Basic   & P1 / P2 / P3   & 57 each & 16 / 26 / 28 & 38.11 / 45.41 / 44.74 & 0.56\% / 0.70\% / 0.69\% \\
+                           & Coupled & P1 / P2 / P3   & 57 each & 12 / 21 / 23 & 23.05 / 37.11 / 36.67 & 0.36\% / 0.59\% / 0.58\% \\
+\midrule
+Estimator-Specific         & Basic   & P1 / P2 / P3   & 57 each & 15 / 26 / 26 & 39.18 / 45.27 / 46.06 & 0.57\% / 0.70\% / 0.71\% \\
+                           & Coupled & P1 / P2 / P3   & 57 each & 12 / 22 / 22 & 27.80 / 38.98 / 39.83 & 0.43\% / 0.62\% / 0.63\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results --- RQ2: Forecasting and Integrated Policy Regret}
+Stage 5B evaluates 3,720 rows (3,240 policy solves and 480 oracle/reference rows; 4,157.72\,s cumulative instance runtime across 20 instances; 1.001\,s final resumed aggregation pass; 861.41\,MB peak working set). Among 3,240 policy solves, 1,965 terminated optimal within \(5\times 10^{-4}\) tolerance, 1,216 were solver-infeasible, 57 hit the 5.0\,s limit with an incumbent (4 ground-truth feasible), and 2 timed out without an incumbent.
+
+\subsection{Oracle Denominators, Interval Robustness, and Paired Regret}
+On ground truth, \texttt{oracle\_het} is feasible in 20/20 Loose instances, 4/20 Moderate instances (S1: 0/5, S2: 1/5, S3: 1/5, S4: 2/5, capping controlled Moderate denominators at 12/60), and 0/20 Tight instances. By contrast, \texttt{oracle\_seg} (parameterised by constant segment historical APE) is ground-truth feasible in only 3/20 Loose instances (and 0/20 M or T), demonstrating how intra-segment elasticity dispersion and historical-vs-future elasticity differences breach product inventory limits.
+
+Table~\ref{tab:rq2_summary} and Figs.~\ref{fig:rq2_feas}--\ref{fig:rq2_regret} detail synthetic Regime L performance. Under Controlled-demand Loose-regime settings, P3 improves ground-truth feasibility from 65.0\% (P1) and 73.3\% (P2) to 96.7\% (58/60) under Basic and from 36.7\% and 46.7\% to 80.0\% (48/60) under Coupled. In Moderate Basic Controlled runs, feasibility rises from 8/60 (P1) and 9/60 (P2) to 11/60 (P3), with only P3 attaining 1/60 in Coupled M.
+
+Paired on common-eligible Regime L cells over \(5\) cross-scenario replication-index blocks (pooling independently seeded S1--S4 draws within each block; policy cells are not treated as independent replications):
+\begin{itemize}
+\item Controlled Basic P3 outperforms conservative P2 in conditional regret (\(-6.30\text{M} \pm 1.35\text{M}\)~EUR replication-block MCSE, \(n=44/60\)) and Coupled P3 matches P2 (\(-0.68\text{M} \pm 0.84\text{M}\) replication-block MCSE, \(n=28/60\)). Relative to P1 on jointly surviving subsets, P3 shows \(+1.47\text{M} \pm 3.00\text{M}\) (\(n=39\)) and \(+5.10\text{M} \pm 3.59\text{M}\) (\(n=22\)) differences; under Shared-Baseline L, P3 exhibits a \(+8.66\text{M} \pm 3.78\text{M}\)~EUR replication-block MCSE price of robustness relative to P1 (\(n=28/120\), 0\% lower regret).
+\item In Controlled L common-eligible cells, M3 attains lower regret than M2 (\(-18.11\text{M} \pm 3.16\text{M}\)~EUR replication-block MCSE, \(n=61/120\)) and M1 (\(-16.08\text{M} \pm 2.97\text{M}\)~EUR replication-block MCSE, \(n=67/120\), 91.04\% cell share), and lowers Shared-Baseline L regret vs.\ M1 by \(-11.43\text{M} \pm 3.15\text{M}\)~EUR (\(n=38/120\), 94.74\% cell share). By scenario under Controlled L, M3 leads in S3 (31.02M vs.\ 77.98M M2), M2 leads in S1--S2, and all estimators exceed 187M regret in S4.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rq2_feasibility_by_policy.png}
+\caption{Stage 5B ground-truth feasibility rates out of 60 instances across tracks, formulations, modes P1--P3, and Regimes L and M (Regime T is 0/60).}
+\label{fig:rq2_feas}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rq2_conditional_regret.png}
+\caption{Conditional synthetic structural regret against \texttt{oracle\_het} over jointly ground-truth feasible cells (zero imputation is never used).}
+\label{fig:rq2_regret}
+\end{figure*}
+
+\subsection{Operational Forecast Breakdown and Regret Bounds}
+Under operational tracks, quarterly baseline WAPE and unit bias for M3 worsen across scenarios: 26.39\% WAPE (\(-18.85\) bias) in S1, 29.82\% (\(-46.53\)) in S2, 36.94\% (\(-161.06\)) in S3, and 46.94\% (\(-265.22\)) in S4. Systematic baseline under-prediction causes the MILP to issue deeper discounts than true inventory supports, yielding 0/540 ground-truth feasibility across S4 operational runs: in S4 Basic operational tracks, 270/270 rows violate inventory and budget caps (BEV and CO\(_2\) constraints are inactive); in S4 Coupled operational tracks (135 Shared-Baseline and 135 Estimator-Specific), 269/270 violate inventory and budgets, whilst BEV-floor and fleet CO\(_2\) violations reach \textbf{115/135} and \textbf{80/135} in Shared-Baseline Coupled (and \textbf{114/135} and \textbf{82/135} in Estimator-Specific Coupled; 229/270 and 162/270 combined). Across all 531 eligible evaluations (78 grouped cells), Eq.~\eqref{eq:regret_interval} holds mathematically, and empirically \(\min(L - P) = 3.73\text{M}\)~EUR \(> 0\) (oracle MIP gaps \(\le 4.77\times 10^{-4}\); cell-mean slack \(\le 1.19\text{M}\)~EUR, global mean 0.71M~EUR).
+
+\section{Results --- RQ3: Computational Scalability and Sparse Solvers}
+
+\begin{table*}[t]
+\centering
+\caption{Stage 6 Sparse MILP Scalability Across Matrix Sizes (HiGHS, Regime M, P1, \texttt{OMP\_NUM\_THREADS=1})}
+\label{tab:rq3_scale}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Scale Tier} & \textbf{Formulation} & \textbf{Vars} & \textbf{Constraints} & \textbf{NNZ} & \textbf{Density} & \textbf{Build (s)} & \textbf{Opt.\ / Runs} & \textbf{Mean Solve (s)} & \textbf{Max Solve (s)} \\
+\midrule
+Scale-XS (36\(\times\)20)  & Basic   & 5,760   & 784    & 34,560    & 0.765\% & 0.009 & 9/9   & 0.30--0.37   & 0.53 \\
+                           & Coupled & 5,760   & 1,165  & 51,840    & 0.773\% & 0.013 & 9/9   & 0.97--1.21   & 1.80 \\
+\midrule
+Scale-S (100\(\times\)20)  & Basic   & 16,000  & 2,128  & 96,000    & 0.282\% & 0.015 & 9/9   & 1.34--1.44   & 2.00 \\
+                           & Coupled & 16,000  & 3,149  & 144,000   & 0.286\% & 0.024 & 8/9 (+1 inc) & 7.32--8.21 & 10.09 \\
+\midrule
+Scale-M (250\(\times\)30)  & Basic   & 60,000  & 7,788  & 360,000   & 0.077\% & 0.030 & 18/18 & 1.72--3.02   & 4.21 \\
+                           & Coupled & 60,000  & 11,569 & 540,000   & 0.078\% & 0.078 & 10/18 & 31.43--61.76 & 80.21 \\
+\midrule
+Scale-L (500\(\times\)40)  & Basic   & 160,000 & 20,548 & 960,000   & \textbf{0.0292\%} & \textbf{0.110} & \textbf{18/18} & \textbf{11.46--25.23} & \textbf{27.70} \\
+                           & Coupled & 160,000 & 30,589 & 1,440,000 & \textbf{0.0294\%} & \textbf{0.266} & 0/18  & 290.18--873.34 & 1,995.13 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Stage 6 completed all 108/108 synthetic scalability runs without triggering the 4-hour safety cap. An initial overnight run experienced Windows host standby during run \#95 (Scale-L instance 1 Coupled, 120\,s limit, \(10^{-4}\) gap); that sleep-distorted checkpoint was removed and re-executed cleanly awake alongside the final 13 runs. Across all 108 clean runs, final recorded invocation wall time was 5,025.60\,s (1.396\,h), cumulative clean cell wall time was 9,104.88\,s (2.53\,h), and summed solver duration (elapsed wall solve duration rather than raw OS CPU time) was 9,093.28\,s, with 638.77\,MB peak working set, returning 81 runs optimal within configured solver tolerances, 1 timeout incumbent, and 26 timeouts without an incumbent (82/82 incumbents verified feasible against synthetic reference constraints).
+
+Table~\ref{tab:rq3_scale} and Fig.~\ref{fig:rq3_perf} confirm two scaling regimes. Because each binary choice appears in few constraints, Scale-L density drops to 0.0292\% (Basic) and 0.0294\% (Coupled). In a theoretical storage comparison, materialising a dense \texttt{float64} matrix of size \(160,000 \times 30,589\) would occupy 36.465\,GiB (39.15\,GB), whereas sparse CSC assembly runs within 638.77\,MB peak process working set and 0.266\,s matrix construction time. Whilst Basic achieves optimality within configured solver tolerances in 18/18 Scale-L instances (24.60--25.23\,s mean at \(10^{-4}\), 11.46--12.21\,s at \(10^{-3}\)), Coupled solves 10/18 at Scale-M and returns 0/18 incumbents at Scale-L (status 1, no incumbent vector returned), with recorded solve durations of 269.62--1,995.13\,s against 30--120\,s limits because HiGHS exceeded nominal time limits before exiting.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rq3_basic_vs_coupled.png}
+\caption{Basic vs.\ Coupled MILP scaling across portfolio dimensions up to 160,000 binary variables under HiGHS (\texttt{OMP\_NUM\_THREADS=1}).}
+\label{fig:rq3_perf}
+\end{figure*}
+
+\section{Discussion, Limitations, and Future Work}
+\begin{enumerate}
+\item \textbf{Synthetic Data and External Scope:} All demand panels, margins, elasticities, and business limits are synthetically generated; there is no empirical validation against real automotive transactions or proprietary BMW data, and our own-price specification omits cross-price substitution~\cite{berry1995} and multi-quarter inventory carryover.
+\item \textbf{Identification, Overlap, and Precision Limits:} With \(G=20\) markets and regularised tree nuisances (\(R^2_D = 0.378\) in S3), DoubleML retains positive finite-sample bias and 8.67 percentage-point under-coverage, while no separate experiment varied treatment-overlap severity independently of S1--S4. Furthermore, downstream Stage 5B statistical precision is constrained by \(R=5\) replications per scenario conditioned on joint feasibility.
+\item \textbf{Forecast Calibration vs.\ Elasticity Precision:} Operational policy evaluation indicates that even relatively accurate estimation of observational targets in S4 (or deconfounded estimation in S1--S3) and interval robustness cannot rescue planning feasibility when baseline demand forecasts severely under-predict counterfactual sales (0/540 GT feasibility in S4). Addressing forecast drift under regime shifts is essential alongside causal identification.
+\item \textbf{Optimisation Structural and Solver Limits:} Solver termination overruns were observed at Scale-L Coupled (269.62--1,995.13\,s against 30--120\,s caps), though their exact internal solver phase was not established without trace instrumentation. Exploring budgeted \(\Gamma\)-uncertainty sets~\cite{bertsimas2004} or Lagrangian decomposition, and evaluating instrumental variables (e.g., \texttt{DoubleMLPLIV}) as one potential approach to unobserved confounding subject to valid identification assumptions, remain open directions.
+\end{enumerate}
+
+\section{Conclusion}
+We integrated causal elasticity estimation, chronological demand forecasting with validation-residual Duan smearing, and sparse MILP discount optimisation in a unified synthetic benchmark up to 160,000 binary variables. Market-grouped DoubleML PLR reduces nonlinear confounding MAE by 89.73\%, Controlled-demand Loose-regime interval robustness P3 reaches 96.7\% (Basic) and 80.0\% (Coupled) ground-truth feasibility, and sparse CSC matrices support 11.5--25.2\,s tolerance-optimal less-coupled Basic solves at 160,000 variables inside 639\,MB RAM. Our findings also delineate critical operational limits, namely parametric OLS dominance under linearity, segment-oracle infeasibility under heterogeneity, forecast-driven S4 failure, and Coupled scaling limits in HiGHS, providing a transparent baseline for instrument-augmented and decomposed pricing solvers.
+
+\IEEEtriggeratref{8}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

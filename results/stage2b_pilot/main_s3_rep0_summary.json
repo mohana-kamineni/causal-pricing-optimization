@@ -1,0 +1,65 @@
+{
+  "config_tier": "main",
+  "scenario": "S3",
+  "replication": 0,
+  "total_panel_rows_with_future": 159120,
+  "historical_estimation_rows": 149760,
+  "future_planning_rows": 9360,
+  "n_markets": 20,
+  "n_obs_per_segment": 24960,
+  "n_folds": 5,
+  "n_rep": 3,
+  "n_nuisance_fits_per_segment_m3": 30,
+  "total_nuisance_fits_m3": 180,
+  "dgp_elapsed_sec": 0.2941210998687893,
+  "estimator_elapsed_by_type_sec": {
+    "M1_Naive_OLS": 0.015550200128927827,
+    "M2_Adjusted_OLS": 0.1723175998777151,
+    "M3_DoubleML_PLR": 167.4244605996646
+  },
+  "total_scenario_rep_elapsed_sec": 168.15512440004386,
+  "rss_start_mb": 214.28125,
+  "peak_wset_mb": 366.71875,
+  "failed_count": 0,
+  "by_estimator": {
+    "M1_Naive_OLS": {
+      "theta_hat": -3.006404,
+      "se_cr": 0.332811,
+      "bias_vs_plr_struct": -0.371805,
+      "abs_err_vs_plr_struct": 0.371805,
+      "bias_vs_ape": -0.371312,
+      "covered_plr_struct": 1.0,
+      "resid_treat_var": 0.001481,
+      "nuisance_r2_y": NaN,
+      "nuisance_r2_d": NaN,
+      "doubleml_native_se": NaN,
+      "elapsed_sec": 0.002592
+    },
+    "M2_Adjusted_OLS": {
+      "theta_hat": -1.26828,
+      "se_cr": 0.157812,
+      "bias_vs_plr_struct": 1.366319,
+      "abs_err_vs_plr_struct": 1.366319,
+      "bias_vs_ape": 1.366812,
+      "covered_plr_struct": 0.0,
+      "resid_treat_var": 0.001325,
+      "nuisance_r2_y": NaN,
+      "nuisance_r2_d": NaN,
+      "doubleml_native_se": NaN,
+      "elapsed_sec": 0.02872
+    },
+    "M3_DoubleML_PLR": {
+      "theta_hat": -2.541731,
+      "se_cr": 0.075705,
+      "bias_vs_plr_struct": 0.092868,
+      "abs_err_vs_plr_struct": 0.092868,
+      "bias_vs_ape": 0.093361,
+      "covered_plr_struct": 1.0,
+      "resid_treat_var": 0.000892,
+      "nuisance_r2_y": 0.840225,
+      "nuisance_r2_d": 0.397832,
+      "doubleml_native_se": 0.063777,
+      "elapsed_sec": 27.904077
+    }
+  }
+}

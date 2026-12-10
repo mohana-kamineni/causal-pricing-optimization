@@ -1,0 +1,120 @@
+config_tier: fallback_mid
+root_seed: 20261206
+
+panel:
+  n_products: 36
+  n_markets: 20
+  n_segments: 6
+  t_hist: 104
+  t_train: 78
+  t_val: 26
+  t_plan: 13
+  replications: 20
+
+discount_grid: [0.00, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.15]
+
+segments:
+  - segment_id: 1
+    name: Compact
+    price_min: 32000.0
+    price_max: 42000.0
+    margin_min: 0.34
+    margin_max: 0.38
+    mean_elasticity: -3.10
+    powertrains: [ICE, ICE, ICE, PHEV, BEV, BEV]
+  - segment_id: 2
+    name: Midsize_Sedan
+    price_min: 44000.0
+    price_max: 56000.0
+    margin_min: 0.30
+    margin_max: 0.35
+    mean_elasticity: -2.85
+    powertrains: [ICE, ICE, ICE, PHEV, PHEV, BEV]
+  - segment_id: 3
+    name: Executive_Sedan
+    price_min: 62000.0
+    price_max: 82000.0
+    margin_min: 0.28
+    margin_max: 0.34
+    mean_elasticity: -1.60
+    powertrains: [ICE, ICE, PHEV, PHEV, BEV, BEV]
+  - segment_id: 4
+    name: Compact_SUV
+    price_min: 38000.0
+    price_max: 50000.0
+    margin_min: 0.36
+    margin_max: 0.42
+    mean_elasticity: -3.00
+    powertrains: [ICE, ICE, ICE, PHEV, PHEV, BEV]
+  - segment_id: 5
+    name: Midsize_SUV
+    price_min: 55000.0
+    price_max: 74000.0
+    margin_min: 0.26
+    margin_max: 0.31
+    mean_elasticity: -2.10
+    powertrains: [ICE, ICE, ICE, PHEV, PHEV, BEV]
+  - segment_id: 6
+    name: BEV_Flagship
+    price_min: 68000.0
+    price_max: 98000.0
+    margin_min: 0.35
+    margin_max: 0.40
+    mean_elasticity: -3.20
+    powertrains: [PHEV, BEV, BEV, BEV, BEV, BEV]
+
+dgp_params:
+  alpha_0: 3.4011973816621555
+  sigma_prod_het: 0.14
+  sigma_mkt_het: 0.10
+  beta_max_clip: -0.50
+  dx_macro: 0.10
+  dx_ev: -0.08
+  sigma_u_shock: 0.05
+  sigma_nu_shock: 0.06
+  rho_nu_shock: 0.70
+  sigma_xi_shock: 0.07
+  rho_macro: 0.88
+  rho_comp: 0.60
+  rho_inv: 0.70
+  ar_burn_in: 26
+  sigma_tau: 0.030
+  d_clip_min: 0.00
+  d_clip_max: 0.20
+  tau_0: -0.078
+  high_trim_price_mult: 1.14
+  high_trim_margin_add: 0.015
+  price_gap_min_mult: 0.65
+  price_gap_max_mult: 1.45
+  phev_co2_min: 28.0
+  phev_co2_max: 44.0
+  ice_co2_min: 132.0
+  ice_co2_max: 205.0
+  mkt_gdp_min: 0.85
+  mkt_gdp_max: 1.20
+  mkt_size_lognorm_sigma: 0.45
+  mkt_size_clip_min: 0.50
+  mkt_size_clip_max: 2.50
+  mkt_idx_clip: 2.50
+
+scenarios:
+  S1:
+    nonlinear_outcome: false
+    confounding_mode: randomized
+    psi_y: 0.0
+    psi_d: 0.0
+  S2:
+    nonlinear_outcome: false
+    confounding_mode: weak_linear
+    psi_y: 0.0
+    psi_d: 0.0
+  S3:
+    nonlinear_outcome: true
+    confounding_mode: strong_nonlinear
+    psi_y: 0.0
+    psi_d: 0.0
+  S4:
+    nonlinear_outcome: true
+    confounding_mode: strong_nonlinear
+    psi_y: 0.25
+    psi_d: -0.04

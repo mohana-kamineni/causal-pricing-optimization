@@ -1,0 +1,43 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test & tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Temporary files, logs & generated outputs
+*.tmp
+*.bak
+*.log
+reports/*.png
+reports/*.pdf
+reports/*.csv
+reports/*.parquet
+results/stage5b/checkpoints/
+results/stage6/checkpoints/
+data/
+tmp/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary review and Overleaf packaging archives
+paper_overleaf.zip
+stage7a_review.zip

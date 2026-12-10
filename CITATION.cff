@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or accompanying research manuscript, please cite it using the metadata below."
+title: "Causal Price Elasticity Estimation and Constrained Discount Optimisation Benchmark"
+type: software
+authors:
+  - family-names: "Kamineni"
+    given-names: "Mohana Chowdary"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: "MIT"
+keywords:
+  - causal-inference
+  - double-machine-learning
+  - price-elasticity
+  - mixed-integer-linear-programming
+  - robust-optimization
+  - demand-forecasting
+  - predict-then-optimize
+abstract: >-
+  Prospectively specified synthetic multi-product, multi-market automotive discount optimisation benchmark
+  comparing OLS and market-grouped DoubleML PLR elasticity estimators, chronological demand
+  forecasting with Duan smearing, and sparse CSC interval-robust MILP optimisation in HiGHS.

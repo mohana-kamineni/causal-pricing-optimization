@@ -1,0 +1,4 @@
+replications_R,total_scenario_reps,e2e_reusing_stage2c_hours,e2e_fits_4h_cap,opt_eval_only_cached_forecasts_hours,cached_fcast_fits_4h_cap,fresh_from_scratch_incl_stage2c_hours,fresh_fits_4h_cap
+5,20,1.9129898923237407,True,1.1206590984348117,True,2.0517454434376234,True
+10,40,3.8259797846474815,True,2.2413181968696234,True,4.103490886875247,False
+20,80,7.651959569294963,False,4.482636393739247,False,8.206981773750494,False

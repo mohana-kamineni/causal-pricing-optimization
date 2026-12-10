@@ -1,0 +1,11 @@
+tier_index,scale_tier,formulation,solver_status_label,n_runs,n_verified_feasible,mean_solver_sec,max_mip_gap
+0,Scale-XS,Basic,proven_optimal,9,9,0.3334421667063402,9.144039856795228e-05
+0,Scale-XS,Coupled,proven_optimal,9,9,1.1091379667632282,8.625085690360597e-05
+1,Scale-S,Basic,proven_optimal,9,9,1.3818032222334296,2.244191058614274e-05
+1,Scale-S,Coupled,feasible_timeout_incumbent,1,1,10.090121699962765,2.721988334505924e-05
+1,Scale-S,Coupled,proven_optimal,8,8,7.387284525029827,2.721988334505924e-05
+2,Scale-M,Basic,proven_optimal,18,18,2.3582456277735115,0.00015048795787530496
+2,Scale-M,Coupled,proven_optimal,10,10,47.78286640001461,7.316575847833024e-05
+2,Scale-M,Coupled,timeout_no_incumbent,8,0,47.11719458748121,
+3,Scale-L,Basic,proven_optimal,18,18,18.43118438885237,0.00021001087914191818
+3,Scale-L,Coupled,timeout_no_incumbent,18,0,431.6498864277835,

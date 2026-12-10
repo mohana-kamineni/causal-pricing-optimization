@@ -1,0 +1,434 @@
+[
+  {
+    "scenario": "S1",
+    "replication": 0,
+    "segment_id": 1,
+    "split_manifest_hash": "52c06a7341bf7e00259eb61b86719af16883dd0dbacd31cdcb699711208a47a9"
+  },
+  {
+    "scenario": "S1",
+    "replication": 0,
+    "segment_id": 2,
+    "split_manifest_hash": "cad03ebee3ee901e057ba5d0cce705624cb997f7fc5206c38744e0c67d176804"
+  },
+  {
+    "scenario": "S1",
+    "replication": 0,
+    "segment_id": 3,
+    "split_manifest_hash": "cafd66743b4c137aa3df646d21516f00bba12427420dba061b6fc5292ea182a2"
+  },
+  {
+    "scenario": "S1",
+    "replication": 0,
+    "segment_id": 4,
+    "split_manifest_hash": "9f7672dc3d576353cd62070aafae6dbce24a3ee8bfa070d279f281827c0c80fd"
+  },
+  {
+    "scenario": "S1",
+    "replication": 0,
+    "segment_id": 5,
+    "split_manifest_hash": "dc1a2584b6bd897a664294b92f4b3bccea92d8d79f4137bdfb9cbe50d8c35148"
+  },
+  {
+    "scenario": "S1",
+    "replication": 0,
+    "segment_id": 6,
+    "split_manifest_hash": "760865b53af15f30d45bbf7b08c06e61f5eb982fa4fb2a51f261f4cae90f846d"
+  },
+  {
+    "scenario": "S1",
+    "replication": 1,
+    "segment_id": 1,
+    "split_manifest_hash": "e06f3bdb6b0c8aafd4760ad803b0b59b825d8b4379af5386802e54459bdd1ea7"
+  },
+  {
+    "scenario": "S1",
+    "replication": 1,
+    "segment_id": 2,
+    "split_manifest_hash": "7e0caf8caae2d325cef9f0198e6c30305476a753e9004b09a73a52375ed3f718"
+  },
+  {
+    "scenario": "S1",
+    "replication": 1,
+    "segment_id": 3,
+    "split_manifest_hash": "86fbc17830ccb2092b4a0445a946b411e2825cfcf63b83c303ccaa11ab675b60"
+  },
+  {
+    "scenario": "S1",
+    "replication": 1,
+    "segment_id": 4,
+    "split_manifest_hash": "9f6ba3084d08599b9381784d2e9133bb087f469a068b467ee5933ad684085a07"
+  },
+  {
+    "scenario": "S1",
+    "replication": 1,
+    "segment_id": 5,
+    "split_manifest_hash": "96f1c85918bfba0231d657e5f5eaadacbd8c81091d255f389149ed5fbb4c3a17"
+  },
+  {
+    "scenario": "S1",
+    "replication": 1,
+    "segment_id": 6,
+    "split_manifest_hash": "f6e884aac70e5c561365461045b58dee7319e8cae9efa39ce6c068b7c9a7bb45"
+  },
+  {
+    "scenario": "S1",
+    "replication": 2,
+    "segment_id": 1,
+    "split_manifest_hash": "9b2f4ab104f892240c976554ee85b481c263ef431b988c096466a65797d76f6b"
+  },
+  {
+    "scenario": "S1",
+    "replication": 2,
+    "segment_id": 2,
+    "split_manifest_hash": "cc0038ae052eb8d1b6b9e691a75237e7a89261e3f43b2a92673479feaa4abcc1"
+  },
+  {
+    "scenario": "S1",
+    "replication": 2,
+    "segment_id": 3,
+    "split_manifest_hash": "5e128af3a90c077472bd99595f97556f95f0a4a3d6a74d0396c336ef9ab7c3c6"
+  },
+  {
+    "scenario": "S1",
+    "replication": 2,
+    "segment_id": 4,
+    "split_manifest_hash": "e9db92f3f53a57fb3f124ebf17eb3459ea2000ec46a02bbfe547b7c8c8f0c88b"
+  },
+  {
+    "scenario": "S1",
+    "replication": 2,
+    "segment_id": 5,
+    "split_manifest_hash": "39aa6d17499c6ea7e84591bd81210981f84ffdd86236dac501c46e83839c167a"
+  },
+  {
+    "scenario": "S1",
+    "replication": 2,
+    "segment_id": 6,
+    "split_manifest_hash": "5a9deed9599bb70cb3b2f118b9d32987938ba6f16743720d5865217e606e392f"
+  },
+  {
+    "scenario": "S2",
+    "replication": 0,
+    "segment_id": 1,
+    "split_manifest_hash": "dcdc0e742c35592a77459c05b956b2d980b0ed8a0dfb4bb4e02c8ade18398961"
+  },
+  {
+    "scenario": "S2",
+    "replication": 0,
+    "segment_id": 2,
+    "split_manifest_hash": "45839a2bfdba96601c557c7e87ce7b2c0cb966e812c383c1a6c03df286a152bd"
+  },
+  {
+    "scenario": "S2",
+    "replication": 0,
+    "segment_id": 3,
+    "split_manifest_hash": "85974850102fbd1b1481fcbfe837abe324825352a6c827fb8aed3eafaf5b1e91"
+  },
+  {
+    "scenario": "S2",
+    "replication": 0,
+    "segment_id": 4,
+    "split_manifest_hash": "906ba47a6e58d305592115211cff8140dc42ee36bcee4c10b91c436d525af53d"
+  },
+  {
+    "scenario": "S2",
+    "replication": 0,
+    "segment_id": 5,
+    "split_manifest_hash": "27ab00889ad4197298b1763fa0c099e63c737b3f0e10002217ffb58aa71f3df6"
+  },
+  {
+    "scenario": "S2",
+    "replication": 0,
+    "segment_id": 6,
+    "split_manifest_hash": "a84480addfe1cc705e021b6fdb2eb2f6b79dc2b2a8a0b3f79f9cc6a786644328"
+  },
+  {
+    "scenario": "S2",
+    "replication": 1,
+    "segment_id": 1,
+    "split_manifest_hash": "662fd3fe44a099957e3f558c24a056809610d80dcd3d9d94ec9e7a107a992710"
+  },
+  {
+    "scenario": "S2",
+    "replication": 1,
+    "segment_id": 2,
+    "split_manifest_hash": "57b80ef6619424fff35a3bc7ae66ae204d1e85eb8cf21d436329de49ba5e490d"
+  },
+  {
+    "scenario": "S2",
+    "replication": 1,
+    "segment_id": 3,
+    "split_manifest_hash": "d9cbf41c84d0d39d5baf9008684d0c778cb255a165c2be17694bf261c9a90bcf"
+  },
+  {
+    "scenario": "S2",
+    "replication": 1,
+    "segment_id": 4,
+    "split_manifest_hash": "42a299d3ab12217485c47fa34013a60379b6a7ba6d4560fbf744b63d03fadbcb"
+  },
+  {
+    "scenario": "S2",
+    "replication": 1,
+    "segment_id": 5,
+    "split_manifest_hash": "64a89d913619dad0cdaad4951927336034770568b40a2bb72d45fb9dc3f92386"
+  },
+  {
+    "scenario": "S2",
+    "replication": 1,
+    "segment_id": 6,
+    "split_manifest_hash": "3e6a46af1b2a43c19d126bd2ab78598ac8352729e7254d6b0befa6366513b3bb"
+  },
+  {
+    "scenario": "S2",
+    "replication": 2,
+    "segment_id": 1,
+    "split_manifest_hash": "7bc179314cbeab14fc9a129c7b2400641c174be83480036f6dd0ea5887fca185"
+  },
+  {
+    "scenario": "S2",
+    "replication": 2,
+    "segment_id": 2,
+    "split_manifest_hash": "10f324f2a0be97b19fb9e2c845353088ba6e058ada272bc63811d9500827ab41"
+  },
+  {
+    "scenario": "S2",
+    "replication": 2,
+    "segment_id": 3,
+    "split_manifest_hash": "004b0c5185255646c4fa4c7a062d9149ddee90dc5f99fbd4d463e8e2ae42951e"
+  },
+  {
+    "scenario": "S2",
+    "replication": 2,
+    "segment_id": 4,
+    "split_manifest_hash": "26ffdafed473fe4d1fd3befb90d8bbfc0c30db658a364ba4016fb77ef7109556"
+  },
+  {
+    "scenario": "S2",
+    "replication": 2,
+    "segment_id": 5,
+    "split_manifest_hash": "cf068b68059c630e093d77a5850f1209cb4ed1a510fed4638ebfc9d72497ee9c"
+  },
+  {
+    "scenario": "S2",
+    "replication": 2,
+    "segment_id": 6,
+    "split_manifest_hash": "10279d2b30188d482feabafb8b8a110ace563eefdd6ae9be2509b151ad464c37"
+  },
+  {
+    "scenario": "S3",
+    "replication": 0,
+    "segment_id": 1,
+    "split_manifest_hash": "ec3ad7c0f052dbf3ca52972b65b9edc9c7fc2434256e61150e62e58e81a18205"
+  },
+  {
+    "scenario": "S3",
+    "replication": 0,
+    "segment_id": 2,
+    "split_manifest_hash": "6d6c0a1d7e75db902f4fd812d3898f6fb8bb20c812e6f1c990927f0360007def"
+  },
+  {
+    "scenario": "S3",
+    "replication": 0,
+    "segment_id": 3,
+    "split_manifest_hash": "5a4e600a0a964ce4e6760293baaaf0049b18f7638931d754fc3cae89935c777a"
+  },
+  {
+    "scenario": "S3",
+    "replication": 0,
+    "segment_id": 4,
+    "split_manifest_hash": "a5bf7858652fec64b14a7622f67b431a163bd5d5a2f6ba910f5ecbd930ea9c6d"
+  },
+  {
+    "scenario": "S3",
+    "replication": 0,
+    "segment_id": 5,
+    "split_manifest_hash": "a5ae336adccef34075b202bbc153cc54abe786e7b922070960843b40d29725be"
+  },
+  {
+    "scenario": "S3",
+    "replication": 0,
+    "segment_id": 6,
+    "split_manifest_hash": "1fd9a50f8156ed8ec65b209d174731f65a8d4846f317a6855fa4d09d3966db1a"
+  },
+  {
+    "scenario": "S3",
+    "replication": 1,
+    "segment_id": 1,
+    "split_manifest_hash": "0166c3dfe7d23af0b9806ce6c02a51ca10fcf1e802207d669754d956aa554a3c"
+  },
+  {
+    "scenario": "S3",
+    "replication": 1,
+    "segment_id": 2,
+    "split_manifest_hash": "8d2d29626002537ecd9a475f0b3e673154e543f00af28928f188c3247acb0b68"
+  },
+  {
+    "scenario": "S3",
+    "replication": 1,
+    "segment_id": 3,
+    "split_manifest_hash": "6453a2c19fa9fbd9316b36410fdeb27961ed73a71ed63ec033a12e05ee5ce217"
+  },
+  {
+    "scenario": "S3",
+    "replication": 1,
+    "segment_id": 4,
+    "split_manifest_hash": "405ba356ce4356c4aab8bfef1c20e36a0e0ee3a5f17adf771ce4845c092846b4"
+  },
+  {
+    "scenario": "S3",
+    "replication": 1,
+    "segment_id": 5,
+    "split_manifest_hash": "02b5dfb1b1d73ff789db6543459b25d8c2f6112199ecd2fd328a46bba69e1cda"
+  },
+  {
+    "scenario": "S3",
+    "replication": 1,
+    "segment_id": 6,
+    "split_manifest_hash": "fab09b8a64d6d1d86e0bbe54ddd23c2289c061d7cd6c9cbdcea6f45bab03b8e4"
+  },
+  {
+    "scenario": "S3",
+    "replication": 2,
+    "segment_id": 1,
+    "split_manifest_hash": "63698c3726236c83320de1f014a342646ce57f5346ae41c14c4f832d6bf37417"
+  },
+  {
+    "scenario": "S3",
+    "replication": 2,
+    "segment_id": 2,
+    "split_manifest_hash": "7ffb0cca65c7e4c44dd53e8accfef91165521a50590e7c3da8d3996b4ea153a2"
+  },
+  {
+    "scenario": "S3",
+    "replication": 2,
+    "segment_id": 3,
+    "split_manifest_hash": "ef835eddffc0dcb366ab6dc68c414f94b41d7e038487a796a6a182094602ee33"
+  },
+  {
+    "scenario": "S3",
+    "replication": 2,
+    "segment_id": 4,
+    "split_manifest_hash": "c5267d6a662a9e89343a2575a40b407ec3d3b2eff5c51202fb3e160837e9a455"
+  },
+  {
+    "scenario": "S3",
+    "replication": 2,
+    "segment_id": 5,
+    "split_manifest_hash": "0fb150a2bf61efeff33be02e2db14322e4321ea6e354de91e72b4d8141d371fe"
+  },
+  {
+    "scenario": "S3",
+    "replication": 2,
+    "segment_id": 6,
+    "split_manifest_hash": "319860356aaec0fa256a463ad50ef94bd3f2a5969d88e39b56c00f3d9f6fccc5"
+  },
+  {
+    "scenario": "S4",
+    "replication": 0,
+    "segment_id": 1,
+    "split_manifest_hash": "d149af7c7347d6fd91f5504b85739ccdf786ce53f838518717a6c43fa79d55cf"
+  },
+  {
+    "scenario": "S4",
+    "replication": 0,
+    "segment_id": 2,
+    "split_manifest_hash": "3e833139341a536049824e21f6a80299bec36b827814b4ac34bcfb4fb3c21c3f"
+  },
+  {
+    "scenario": "S4",
+    "replication": 0,
+    "segment_id": 3,
+    "split_manifest_hash": "5f1e9a33c4de20eccc9c75485275180f1e446987b9f1f970d51a60038e596ba9"
+  },
+  {
+    "scenario": "S4",
+    "replication": 0,
+    "segment_id": 4,
+    "split_manifest_hash": "d95e8a0d12679cad6210f9e98f52cef4da0e6e76b616693161f2f6a71db9eaef"
+  },
+  {
+    "scenario": "S4",
+    "replication": 0,
+    "segment_id": 5,
+    "split_manifest_hash": "98fc1f20e010b1e00eab6e2e08f6323286ebeba9b29d400200d6e9eb8435a416"
+  },
+  {
+    "scenario": "S4",
+    "replication": 0,
+    "segment_id": 6,
+    "split_manifest_hash": "e4371f183a72deb819045949107883628474c71cccb1c2496a69eae2d4e2e241"
+  },
+  {
+    "scenario": "S4",
+    "replication": 1,
+    "segment_id": 1,
+    "split_manifest_hash": "a9abd144e971ea0dde45c66485424c7270d78278ac3b17a9755d13395a0a374c"
+  },
+  {
+    "scenario": "S4",
+    "replication": 1,
+    "segment_id": 2,
+    "split_manifest_hash": "ab4bf67b71c1a3b505c7ed687c40a97fa3d089d7d4a46fcc975feecb22bec98b"
+  },
+  {
+    "scenario": "S4",
+    "replication": 1,
+    "segment_id": 3,
+    "split_manifest_hash": "53dc7841f4c4facf09ee0efc3d48490af68cd2ec3eacf371938b1e147c2992ef"
+  },
+  {
+    "scenario": "S4",
+    "replication": 1,
+    "segment_id": 4,
+    "split_manifest_hash": "760146ddc74c8b51e1f9bac9992e41b9dbf86e6e689b6933f2593757b99444b3"
+  },
+  {
+    "scenario": "S4",
+    "replication": 1,
+    "segment_id": 5,
+    "split_manifest_hash": "6c3dbc7d519ab82cdcc3ad4b4e0a4f173545db268bec916a22bbe63b74c5de4d"
+  },
+  {
+    "scenario": "S4",
+    "replication": 1,
+    "segment_id": 6,
+    "split_manifest_hash": "eeaeff96540f90513688b5026962fc36e9b2d5263358a0faa8669ce21049e9c8"
+  },
+  {
+    "scenario": "S4",
+    "replication": 2,
+    "segment_id": 1,
+    "split_manifest_hash": "db0b3d74d77945bc3c230ec2a33e8f62cbbca804a4548812aa0c0b75a7300558"
+  },
+  {
+    "scenario": "S4",
+    "replication": 2,
+    "segment_id": 2,
+    "split_manifest_hash": "d7d8744226cf31762c5cb0549b3866b6b7c0dcf1f2d7e0e2bbd7eba3a8e63f2d"
+  },
+  {
+    "scenario": "S4",
+    "replication": 2,
+    "segment_id": 3,
+    "split_manifest_hash": "a53894484cdc764b7fdfffbf36750a0b4136591fbbdf57a9dbc5aecfaecdb927"
+  },
+  {
+    "scenario": "S4",
+    "replication": 2,
+    "segment_id": 4,
+    "split_manifest_hash": "8be8b675bf4ea6b3cbc9a8955d2f0b9b8e65960ab0bd832fab7fe0dd3f5a6394"
+  },
+  {
+    "scenario": "S4",
+    "replication": 2,
+    "segment_id": 5,
+    "split_manifest_hash": "3e7bc8dfeb9c481d8b792f151da0f8f5038f5078cb8b83278aba2521c141fa36"
+  },
+  {
+    "scenario": "S4",
+    "replication": 2,
+    "segment_id": 6,
+    "split_manifest_hash": "e696a0d8eaddfd4fbf4f17cde4759bfa658f9b4d330f52101cd3392a4c60c1eb"
+  }
+]

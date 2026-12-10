@@ -1,0 +1,14 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+  "cpu_count_physical": 16,
+  "cpu_count_logical": 16,
+  "total_ram_gb": 31.49742889404297,
+  "python_version": "3.13.7",
+  "numpy_version": "2.1.1",
+  "pandas_version": "2.2.3",
+  "scipy_version": "1.17.1",
+  "psutil_version": "7.2.2",
+  "omp_num_threads": "1"
+}

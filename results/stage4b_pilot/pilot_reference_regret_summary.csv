@@ -1,0 +1,13 @@
+row_type,formulation,regime,n_total,n_incumbent,n_opt_input_feasible,opt_input_feas_rate,n_gt_feasible,gt_feas_rate,n_infeasible_or_failed,n_het_oracle_gt_feasible,n_regret_het_eligible,regret_het_eligibility_rate,cond_mean_regret_het_eur,cond_median_regret_het_eur,cond_max_regret_het_eur,cond_mean_rel_regret_het_pct,cond_mean_het_bound_slack_eur,n_het_oracle_nonzero_gap,n_regret_seg_eligible,cond_mean_regret_seg_eur
+reference_fixed_4pct,Basic,L,4,4,3,0.75,3,0.75,1,4,3,0.75,176017397.40504298,177456684.03463364,182303154.8382969,2.761669884163112,284743.87269592285,4,0,
+reference_fixed_4pct,Basic,M,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,
+reference_fixed_4pct,Basic,T,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,
+reference_fixed_4pct,Coupled,L,4,4,2,0.5,2,0.5,2,4,2,0.5,171268010.7584486,171268010.7584486,176585401.2216053,2.7357498067325317,31407.150636196136,4,0,
+reference_fixed_4pct,Coupled,M,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,
+reference_fixed_4pct,Coupled,T,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,
+reference_zero_discount,Basic,L,4,4,4,1.0,4,1.0,0,4,4,1.0,73816411.00997949,73707607.73234844,81334870.86863518,1.0948020416964699,214594.75568556786,4,0,
+reference_zero_discount,Basic,M,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,
+reference_zero_discount,Basic,T,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,
+reference_zero_discount,Coupled,L,4,4,2,0.5,2,0.5,2,4,2,0.5,66433141.76180124,66433141.76180124,67222008.63004494,1.0625103277661299,31407.150636196136,4,0,
+reference_zero_discount,Coupled,M,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,
+reference_zero_discount,Coupled,T,4,4,0,0.0,0,0.0,4,0,0,0.0,,,,,,0,0,

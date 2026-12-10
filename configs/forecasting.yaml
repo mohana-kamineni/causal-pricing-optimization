@@ -1,0 +1,27 @@
+seed_offset: 400
+horizon_weeks: 13
+rolling_origin_offsets: [0, 7, 13]
+
+features:
+  min_origin_week: 52
+  target_lags: [0, 1, 3, 51]
+  trailing_mean_window: 13
+  seasonal_period_weeks: 52
+
+models:
+  ridge:
+    alpha: 10.0
+  hgb:
+    max_iter: 150
+    max_depth: 6
+    learning_rate: 0.05
+    min_samples_leaf: 30
+    l2_regularization: 1.0
+    max_bins: 255
+    early_stopping: false
+
+smearing:
+  min_calibration_samples: 10
+  max_abs_log_residual: 5.0
+  max_log_prediction: 20.0
+  min_log_prediction: -20.0

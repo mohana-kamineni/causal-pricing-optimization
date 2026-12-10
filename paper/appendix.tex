@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\title{Supplementary Appendix: Mathematical Derivations, Estimand Identities, and Additional Diagnostics}
+\author{Independent Computational Research --- December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\appendix
+
+\section{Doubly Clipped Continuous Treatment Moments and Structural Demand}
+In the synthetic data-generating process, weekly sales follow an uncensored log-normal structural equation with clustered disturbances \(\epsilon_{imw} = u_{im} + \nu_{mw} + \xi_{imw}\) (\(\sigma_\epsilon^2 = 0.05^2 + 0.06^2 + 0.07^2 = 0.0110\)):
+\begin{equation}
+y_{imw} = \ln \mu_{imw}^{0,\text{true}} + \beta_{imw}\,\tau_{imw} - \frac{1}{2}\sigma_\epsilon^2 + \epsilon_{imw}, \qquad Y_{imw} = \exp(y_{imw}),
+\end{equation}
+ensuring \(\mathbb{E}_{u,\nu,\xi}[Y_{imw}(d) \mid \mathcal{F}_{imw}^{\text{truth}}] = \mu_{imw}^{0,\text{true}}(1 - d)^{\beta_{imw}}\). Neither Tobit censoring nor stockout truncation is applied to realised sales \(Y_{imw}\). Instead, promotional discounting is doubly censored as a \emph{continuous} treatment \(d_{imw} = \text{clip}(1 - \exp(\tilde{\tau}_{imw}), 0.00, 0.20)\), where \(\tilde{\tau}_{imw} = \mu_{imw} + \eta^{\tau}_{imw}\) (\(\mu_{imw} = m_0^{\text{lat}}(X_{imw}) + \psi_D U_{imw}\), \(\eta^{\tau}_{imw} \sim \mathcal{N}(0, \sigma_\tau^2)\), \(\sigma_\tau = 0.030\)) and \(\tau_{imw} = \ln(1 - d_{imw}) = \text{clip}(\tilde{\tau}_{imw}, \tau_{\min}, 0)\) with \(\tau_{\min} = \ln(0.80)\). Defining \(a(\mu) = (\tau_{\min}-\mu)/\sigma_\tau\) and \(b(\mu) = -\mu/\sigma_\tau\) with standard normal PDF \(\varphi\) and CDF \(\Phi\), exact conditional treatment moments equal:
+\begin{align}
+m_0^{\text{obs}}(\mu) &= \tau_{\min}\Phi(a) + \mu\big(\Phi(b) - \Phi(a)\big) - \sigma_\tau\big(\varphi(b) - \varphi(a)\big), \\
+\mathbb{E}[\tau^2 \mid \mu] &= \tau_{\min}^2 \Phi(a) + (\mu^2 + \sigma_\tau^2)\big(\Phi(b) - \Phi(a)\big) + \sigma_\tau\big[(\tau_{\min} + \mu)\varphi(a) - \mu\varphi(b)\big], \\
+\text{Var}(\tau \mid \mu) &= \max\!\big(0,\;\mathbb{E}[\tau^2 \mid \mu] - (m_0^{\text{obs}}(\mu))^2\big).
+\end{align}
+Under Scenario S4 (\(U \sim \mathcal{N}(0,1)\)), conditional moments \(m_0(X)\), \(\text{Var}(\tau \mid X)\), and \(\text{Cov}(U, \tau \mid X)\) are computed by 41-point Gauss--Hermite quadrature.
+
+\section{Structural PLR, APE, and Observational PLR Estimands}
+Each product-market-week elasticity combines segment mean \(\bar{\beta}_{s(i)}\), zero-sum product and market random effects (\(\sigma_{\text{prod}} = 0.14\), \(\sigma_{\text{mkt}} = 0.10\)), and covariate interaction \(\delta_{s(i)}^x(X_{imw}) = 0.10\, x^{(1)}_{mw} - 0.08\, w_{i,2} w_{m,3}\):
+\begin{equation}
+\beta_{imw} = \min\!\big(-0.50,\; \bar{\beta}_{s(i)} + \delta_i^{\text{prod}} + \delta_m^{\text{mkt}} + \delta_{s(i)}^x(X_{imw})\big).
+\end{equation}
+For each segment \(s \in \{1,\dots,6\}\) (\textit{Compact, Midsize\_Sedan, Executive\_Sedan, Compact\_SUV, Midsize\_SUV, BEV\_Flagship}), let \(\bar{\beta}(X) := \mathbb{E}[\beta_{imw} \mid X]\). We define three distinct estimands:
+\begin{enumerate}
+\item \textbf{Structural Average Partial Effect (APE):} \(\theta_s^{\text{APE}} = \mathbb{E}[\beta_{imw} \mid s(i) = s]\).
+\item \textbf{Treatment-Variance-Weighted Structural PLR (S1--S3):} Solving Robinson's population score yields:
+\begin{equation}
+\theta_s^{\text{PLR, struct}} = \frac{\mathbb{E}\big[\bar{\beta}(X)\,\text{Var}(\tau \mid X) \;\big|\; s(i)=s\big]}{\mathbb{E}\big[\text{Var}(\tau \mid X) \;\big|\; s(i)=s\big]}.
+\end{equation}
+Even when conditional unconfoundedness holds (S1--S3), \(\theta_s^{\text{PLR, struct}}\) and \(\theta_s^{\text{APE}}\) do \emph{not} necessarily coincide: covariate-dependent elasticity \(\bar{\beta}(X)\) (via \(\delta_s^x(X)\) and \(-0.50\) clipping) interacts with heterogeneous conditional treatment variance \(\text{Var}(\tau \mid X)\) under continuous treatment clipping \([\tau_{\min}, 0]\) and confounding covariates \(X\).
+\item \textbf{Observational PLR Pseudo-True Target (S4):} Under unobserved confounding (\(\psi_Y = +0.25, \psi_D = -0.04\)), omitted covariance \(\text{Cov}(U, \tau \mid X) < 0\) creates strict divergence between structural targets and the observational PLR limit:
+\begin{equation}
+\theta_s^{\text{PLR, obs}} = \frac{\mathbb{E}\big[\bar{\beta}(X)\,\text{Var}(\tau \mid X) + \psi_Y\,\text{Cov}(U, \tau \mid X) \;\big|\; s(i)=s\big]}{\mathbb{E}\big[\text{Var}(\tau \mid X) \;\big|\; s(i)=s\big]} < \theta_s^{\text{PLR, struct}},
+\end{equation}
+illustrated across estimators in Fig.~\ref{fig:app_s4_dual}.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.90\textwidth]{fig_rq1_s4_dual_targets.png}
+\caption{Stage 2C Scenario S4 separation between structural causal error (\(\theta_s^{\text{PLR, struct}}\)) and observational pseudo-true recovery (\(\theta_s^{\text{PLR, obs}}\)).}
+\label{fig:app_s4_dual}
+\end{figure}
+
+\section{Rolling-Origin Forecasting, Duan Smearing, and Oracle Formulations}
+Operational forecasting strictly separates training (\(w \le 78\) in \texttt{Fallback-Mid}), validation (\(w = 79\dots 104\), rolling origins \(w_0 \in \{78, 85, 91\}\)), and planning refit (\(w \le 104\), planning quarter \(w = 105\dots 117\)). Candidate selection (minimum validation WAPE across F1 Seasonal Trailing Mean, F2 Panel Ridge with \(\alpha = 10.0\), and F3 Direct \texttt{HistGradientBoostingRegressor}) and Duan smearing factors \(\hat{\phi}_h\) both use out-of-sample rolling-validation residuals \(r_{im,w_0,h} = \tilde{y}^0_{im,w_0+h} - \hat{y}^0_{im,w_0+h}\) (never in-sample training residuals). Safeguards clip \(|r| \le 5.0\), revert to \(\hat{\phi}_h = 1.0\) if \(|V_h| < 10\), and clip final future log predictions to \([-20.0, 20.0]\) prior to summing \(\hat{\mu}^0_{im,Q^*} = \sum_{h=1}^{13} \hat{\phi}_h \exp(\hat{y}^0_{im,t_{\text{hist}}+h})\).
+
+Ground-truth policy evaluation computes deterministic \textbf{structural expected demand} (explicitly distinct from single-draw realised stochastic sales) via two reference oracles sharing identical calibration RHS limits:
+\begin{align}
+q_{imk}^{\text{het}} &= \sum_{w \in Q^*} \mu_{imw}^{0,\text{true}}\,(1 - d_k)^{\beta_{imw}}, \\
+q_{imk}^{\text{seg}} &= \left(\sum_{w \in Q^*} \mu_{imw}^{0,\text{true}}\right)(1 - d_k)^{\theta_{s(i)}^{\text{APE, hist}}}.
+\end{align}
+
+\section{Shared-Segment Box-Interval Inner Approximation (P3) and Additional Diagnostics}
+Uncertainty sets in P3 are constructed over \emph{shared segment-level coefficients} bounded to the admissible economic range \(\mathcal{U}_s^{\text{econ}} = [\hat{\varepsilon}_{s,L}^{\text{econ}}, \hat{\varepsilon}_{s,U}^{\text{econ}}] \subseteq [-10.0, -0.05]\), computed by intersecting unmodified marginal \(t_{19}\) statistical intervals with \([-10.0, -0.05]\). Note that \(\prod_{s=1}^6 \text{CI}^{\text{stat}}_{s,0.95}\) is a Cartesian product of marginal \(95\%\) intervals, \emph{not} a simultaneous \(95\%\) joint confidence region, and P3 offers no protection against demand forecast errors, omitted-variable bias, or within-segment product/market heterogeneity. Mixed-sign constraints (portfolio margin floor, market BEV mix floor over \(\text{powertrain}=\text{BEV}\), and fleet CO\(_2\) cap over ICE, PHEV, and BEV emissions) assign endpoints \(q^{\text{low}}_{imk} = \hat{\mu}^0_{im,Q^*}(1-d_k)^{\hat{\varepsilon}_{s,U}^{\text{econ}}}\) vs.\ \(q^{\text{high}}_{imk} = \hat{\mu}^0_{im,Q^*}(1-d_k)^{\hat{\varepsilon}_{s,L}^{\text{econ}}}\) element-wise by coefficient sign, yielding a tractable conservative inner approximation of the robust feasible set alongside hard variable-eligibility filtering (\(z_{imk}=0\) whenever \(m_{imk} = P_i^0(1-d_k) - C_i < 0.08\, P_i^0\)).
+
+Figs.~\ref{fig:app_fc_impact}--\ref{fig:app_mip_gap} supplement Sections~IX and~X of the main paper with Stage 5B forecast error propagation, ground-truth constraint violation diagnostics, Stage 6 runtime scaling, memory footprint, and MIP optimality gap profiles.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_rq2_forecast_impact.png}
+\caption{Stage 5B baseline demand forecast error progression across S1--S4 and downstream operational infeasibility.}
+\label{fig:app_fc_impact}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_rq2_violations.png}
+\caption{Ground-truth constraint violation breakdown across inventory, budget, BEV share, and fleet CO\(_2\) constraints.}
+\label{fig:app_violations}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_rq3_solver_runtime.png}
+\caption{Stage 6 HiGHS solver runtime scaling across binary variable counts from 5,760 (\texttt{Scale-XS}) to 160,000 (\texttt{Scale-L}).}
+\label{fig:app_runtime}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_rq3_peak_memory.png}
+\caption{Stage 6 sparse CSC peak process working set memory across scales relative to matrix dimensions.}
+\label{fig:app_mem}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_rq3_mip_gap_incumbents.png}
+\caption{Stage 6 incumbent availability and realised MIP optimality gaps across formulations, time limits, and target gaps.}
+\label{fig:app_mip_gap}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,46 @@
+seed_offset: 500
+discount_grid: [0.00, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.15]
+
+unit_margin_min_ratio: 0.08
+portfolio_margin_floor: 0.16
+p2_conservative_mode: upper_econ_endpoint
+
+regimes:
+  L:
+    global_budget_mult: 0.120
+    market_budget_mult: 0.140
+    segment_budget_mult: 0.150
+    inventory_mult: 1.35
+    bev_share_mult: 0.90
+    co2_cap_mult: 1.05
+  M:
+    global_budget_mult: 0.065
+    market_budget_mult: 0.080
+    segment_budget_mult: 0.085
+    inventory_mult: 1.15
+    bev_share_mult: 1.02
+    co2_cap_mult: 0.96
+  T:
+    global_budget_mult: 0.040
+    market_budget_mult: 0.050
+    segment_budget_mult: 0.055
+    inventory_mult: 1.05
+    bev_share_mult: 1.08
+    co2_cap_mult: 0.90
+
+scaling:
+  monetary_scale: 1.0e-6
+  unit_scale: 1.0e-3
+  price_gap_scale: 1.0e-3
+
+solver:
+  time_limit: 60.0
+  mip_rel_gap: 1.0e-4
+  presolve: true
+
+tolerances:
+  rel_tol: 1.0e-7
+  abs_tol_eur: 1.0e-4
+  abs_tol_units: 1.0e-6
+  integrality_tol: 1.0e-7
+  one_hot_tol: 1.0e-7

@@ -1,0 +1,21 @@
+{
+  "config_tier": "dev",
+  "replications": 3,
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "estimators": [
+    "M1_Naive_OLS",
+    "M2_Adjusted_OLS",
+    "M3_DoubleML_PLR"
+  ],
+  "total_wall_sec": 890.1215343999211,
+  "peak_wset_mb_max": 355.47265625,
+  "end_rss_mb": 239.609375,
+  "failed_forecast_runs": 12,
+  "warning_runs": 0,
+  "wape_definition": "sum(|pred - true_mu0|) / sum(true_mu0)"
+}

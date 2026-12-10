@@ -1,0 +1,24 @@
+{
+  "config_tier": "dev",
+  "replications": 3,
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "estimators": [
+    "M1_Naive_OLS",
+    "M2_Adjusted_OLS",
+    "M3_DoubleML_PLR"
+  ],
+  "initial_run_wall_sec": 890.1215343999211,
+  "m2_completion_wall_sec": 77.5117035000585,
+  "initial_peak_wset_mb_max": 355.47265625,
+  "m2_completion_peak_wset_mb_max": 363.6875,
+  "total_forecast_runs": 48,
+  "ok_forecast_runs": 48,
+  "failed_forecast_runs": 0,
+  "warning_runs": 0,
+  "wape_definition": "sum(|pred - true_mu0|) / sum(true_mu0)"
+}

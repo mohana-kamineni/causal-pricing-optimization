@@ -1,0 +1,33 @@
+{
+  "stage": "Stage 6 Computational Scalability & Solver Performance Benchmark",
+  "planned_runs": 108,
+  "completed_runs": 108,
+  "stopped_early_4h_cap": false,
+  "total_wall_sec": 5025.603744199965,
+  "sum_cell_wall_sec": 9104.880896099377,
+  "sum_solver_sec": 9093.281764800893,
+  "peak_process_wset_mb": 638.7734375,
+  "status_counts": {
+    "proven_optimal": 81,
+    "timeout_no_incumbent": 26,
+    "feasible_timeout_incumbent": 1
+  },
+  "largest_constructed_vars": 160000,
+  "largest_verified_feasible_vars": 160000,
+  "largest_proven_optimal_vars_basic": 160000,
+  "largest_proven_optimal_vars_coupled": 60000,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "cpu_count_physical": 16,
+    "cpu_count_logical": 16,
+    "total_ram_gb": 31.49742889404297,
+    "python_version": "3.13.7",
+    "numpy_version": "2.1.1",
+    "pandas_version": "2.2.3",
+    "scipy_version": "1.17.1",
+    "psutil_version": "7.2.2",
+    "omp_num_threads": "1"
+  }
+}

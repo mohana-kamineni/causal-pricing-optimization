@@ -1,0 +1,101 @@
+{
+  "scalability_config": {
+    "root_seed": 20261206,
+    "seed_offset": 600,
+    "regime": "M",
+    "policy_mode": "P1",
+    "formulations": [
+      "Basic",
+      "Coupled"
+    ],
+    "tiers": [
+      {
+        "scale_tier": "Scale-XS",
+        "n_products": 36,
+        "n_markets": 20,
+        "n_tiers": 8,
+        "expected_vars": 5760,
+        "expected_trim_pairs": 18,
+        "expected_coupling_rows": 360,
+        "time_limits": [
+          10.0,
+          30.0,
+          60.0
+        ],
+        "mip_rel_gaps": [
+          0.0001
+        ],
+        "instances": 3
+      },
+      {
+        "scale_tier": "Scale-S",
+        "n_products": 100,
+        "n_markets": 20,
+        "n_tiers": 8,
+        "expected_vars": 16000,
+        "expected_trim_pairs": 50,
+        "expected_coupling_rows": 1000,
+        "time_limits": [
+          10.0,
+          30.0,
+          60.0
+        ],
+        "mip_rel_gaps": [
+          0.0001
+        ],
+        "instances": 3
+      },
+      {
+        "scale_tier": "Scale-M",
+        "n_products": 250,
+        "n_markets": 30,
+        "n_tiers": 8,
+        "expected_vars": 60000,
+        "expected_trim_pairs": 125,
+        "expected_coupling_rows": 3750,
+        "time_limits": [
+          30.0,
+          60.0,
+          120.0
+        ],
+        "mip_rel_gaps": [
+          0.0001,
+          0.001
+        ],
+        "instances": 3
+      },
+      {
+        "scale_tier": "Scale-L",
+        "n_products": 500,
+        "n_markets": 40,
+        "n_tiers": 8,
+        "expected_vars": 160000,
+        "expected_trim_pairs": 250,
+        "expected_coupling_rows": 10000,
+        "time_limits": [
+          30.0,
+          60.0,
+          120.0
+        ],
+        "mip_rel_gaps": [
+          0.0001,
+          0.001
+        ],
+        "instances": 3
+      }
+    ]
+  },
+  "optimization_reference_config": "configs/optimization.yaml",
+  "regime": "M",
+  "policy_mode": "P1",
+  "synthetic_calibration_rule": "d_cal=0.04 on ICE/PHEV and 0.00 on BEV; known feasible reference d_ref=0.02 on BEV and 0.00 on ICE/PHEV; Stage 5B Regime M multipliers unmodified",
+  "solver_settings_source": "research_protocol.md Section 6",
+  "presolve": true,
+  "tolerances": {
+    "rel_tol": 1e-07,
+    "abs_tol_eur": 0.0001,
+    "abs_tol_units": 1e-06,
+    "integrality_tol": 1e-07,
+    "one_hot_tol": 1e-07
+  }
+}

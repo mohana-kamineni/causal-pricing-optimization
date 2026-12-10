@@ -1,0 +1,39 @@
+{
+  "stage": "Stage 4B Fallback-Mid Integrated Pilot",
+  "config_tier": "fallback_mid",
+  "pilot_scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "pilot_replications": 1,
+  "n_policy_rows": 648,
+  "n_oracle_and_ref_rows": 96,
+  "n_total_matrix_rows": 744,
+  "n_unique_milp_solves_excl_diag": 624,
+  "n_diagnostic_slack_solves": 276,
+  "policy_status_counts": {
+    "proven_optimal": 389,
+    "infeasible": 240,
+    "feasible_timeout_incumbent": 19
+  },
+  "policy_failure_category_counts": {
+    "input_feasible_gt_infeasible": 282,
+    "solver_infeasible": 240,
+    "feasible_evaluated": 107,
+    "timeout_incumbent_gt_feasible": 18,
+    "timeout_incumbent_gt_infeasible": 1
+  },
+  "n_policy_gt_feasible": 125,
+  "n_policy_regret_het_eligible": 125,
+  "total_pilot_wall_sec": 3497.352513599908,
+  "mean_scenario_rep_sec_excl_diag": 656.2279604497016,
+  "mean_scenario_rep_sec_incl_diag": 874.1818659249693,
+  "peak_process_wset_mb": 929.609375,
+  "projection_r20_fallback_mid_80_runs": {
+    "projected_hours_excl_diag": 14.582843565548925,
+    "projected_hours_incl_diag": 19.42626368722154,
+    "note": "Assumes verified Stage 2C/3B caches or sequential pipeline reuse. Does NOT include Main 208-week DML/forecast fitting (~45s threshold trigger) or Scale-S/M/L."
+  }
+}

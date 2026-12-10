@@ -1,0 +1,251 @@
+{
+  "config_tier": "dev",
+  "total_rows": 216,
+  "total_elapsed_sec": 416.20698269992135,
+  "peak_wset_mb": 310.18359375,
+  "failed_count": 0,
+  "rep_timings": [
+    {
+      "scenario": "S1",
+      "replication": 0,
+      "rep_elapsed_sec": 35.78577569988556
+    },
+    {
+      "scenario": "S1",
+      "replication": 1,
+      "rep_elapsed_sec": 21.314756999956444
+    },
+    {
+      "scenario": "S1",
+      "replication": 2,
+      "rep_elapsed_sec": 33.25140119995922
+    },
+    {
+      "scenario": "S2",
+      "replication": 0,
+      "rep_elapsed_sec": 32.96114609995857
+    },
+    {
+      "scenario": "S2",
+      "replication": 1,
+      "rep_elapsed_sec": 41.752733200090006
+    },
+    {
+      "scenario": "S2",
+      "replication": 2,
+      "rep_elapsed_sec": 40.95936580002308
+    },
+    {
+      "scenario": "S3",
+      "replication": 0,
+      "rep_elapsed_sec": 39.93224600004032
+    },
+    {
+      "scenario": "S3",
+      "replication": 1,
+      "rep_elapsed_sec": 41.95810819999315
+    },
+    {
+      "scenario": "S3",
+      "replication": 2,
+      "rep_elapsed_sec": 45.95491960016079
+    },
+    {
+      "scenario": "S4",
+      "replication": 0,
+      "rep_elapsed_sec": 36.17780820000917
+    },
+    {
+      "scenario": "S4",
+      "replication": 1,
+      "rep_elapsed_sec": 23.55386499990709
+    },
+    {
+      "scenario": "S4",
+      "replication": 2,
+      "rep_elapsed_sec": 22.597220599884167
+    }
+  ],
+  "by_scenario_estimator": [
+    {
+      "scenario": "S1",
+      "estimator": "M1_Naive_OLS",
+      "mean_bias_vs_plr_struct": -0.050894546025428866,
+      "mean_abs_err_vs_plr_struct": 0.21818203776818038,
+      "mean_bias_vs_ape": -0.05089454624109593,
+      "mean_abs_err_vs_ape": 0.21818203756675614,
+      "mean_bias_vs_plr_obs": -0.050894546025428866,
+      "mean_abs_err_vs_plr_obs": 0.21818203776818038,
+      "mean_se_cr": 0.23146096222701054,
+      "mean_covered_plr_struct": 0.8888888888888888,
+      "mean_covered_plr_obs": 0.8888888888888888,
+      "mean_resid_treat_var": 0.0008865681151470306,
+      "mean_elapsed_sec_per_seg": 0.0006698055399788751
+    },
+    {
+      "scenario": "S1",
+      "estimator": "M2_Adjusted_OLS",
+      "mean_bias_vs_plr_struct": 0.002921823933383126,
+      "mean_abs_err_vs_plr_struct": 0.051765450390953975,
+      "mean_bias_vs_ape": 0.0029218237177160745,
+      "mean_abs_err_vs_ape": 0.05176545023217991,
+      "mean_bias_vs_plr_obs": 0.002921823933383126,
+      "mean_abs_err_vs_plr_obs": 0.051765450390953975,
+      "mean_se_cr": 0.08571595244359648,
+      "mean_covered_plr_struct": 1.0,
+      "mean_covered_plr_obs": 1.0,
+      "mean_resid_treat_var": 0.0008821136852238685,
+      "mean_elapsed_sec_per_seg": 0.00159260554290894
+    },
+    {
+      "scenario": "S1",
+      "estimator": "M3_DoubleML_PLR",
+      "mean_bias_vs_plr_struct": 0.029042268251345926,
+      "mean_abs_err_vs_plr_struct": 0.1439506238563848,
+      "mean_bias_vs_ape": 0.029042268035678873,
+      "mean_abs_err_vs_ape": 0.14395062365496047,
+      "mean_bias_vs_plr_obs": 0.029042268251345926,
+      "mean_abs_err_vs_plr_obs": 0.1439506238563848,
+      "mean_se_cr": 0.25573919644065835,
+      "mean_covered_plr_struct": 1.0,
+      "mean_covered_plr_obs": 1.0,
+      "mean_resid_treat_var": 0.0009267604060950637,
+      "mean_elapsed_sec_per_seg": 5.004948316685234
+    },
+    {
+      "scenario": "S2",
+      "estimator": "M1_Naive_OLS",
+      "mean_bias_vs_plr_struct": -0.04198553851100747,
+      "mean_abs_err_vs_plr_struct": 0.40702864435003533,
+      "mean_bias_vs_ape": -0.04350368701666548,
+      "mean_abs_err_vs_ape": 0.4074582029137203,
+      "mean_bias_vs_plr_obs": -0.04198553851100747,
+      "mean_abs_err_vs_plr_obs": 0.40702864435003533,
+      "mean_se_cr": 0.4523343422918049,
+      "mean_covered_plr_struct": 1.0,
+      "mean_covered_plr_obs": 1.0,
+      "mean_resid_treat_var": 0.0012403321698310646,
+      "mean_elapsed_sec_per_seg": 0.0008328166635086139
+    },
+    {
+      "scenario": "S2",
+      "estimator": "M2_Adjusted_OLS",
+      "mean_bias_vs_plr_struct": 0.007625827517568425,
+      "mean_abs_err_vs_plr_struct": 0.0764942125556497,
+      "mean_bias_vs_ape": 0.00610767901191045,
+      "mean_abs_err_vs_ape": 0.07622705875130859,
+      "mean_bias_vs_plr_obs": 0.007625827517568425,
+      "mean_abs_err_vs_plr_obs": 0.0764942125556497,
+      "mean_se_cr": 0.09620835235660481,
+      "mean_covered_plr_struct": 1.0,
+      "mean_covered_plr_obs": 1.0,
+      "mean_resid_treat_var": 0.0008803781713351372,
+      "mean_elapsed_sec_per_seg": 0.001797027782433563
+    },
+    {
+      "scenario": "S2",
+      "estimator": "M3_DoubleML_PLR",
+      "mean_bias_vs_plr_struct": 0.11505415039893728,
+      "mean_abs_err_vs_plr_struct": 0.27420819750599107,
+      "mean_bias_vs_ape": 0.1135360018932793,
+      "mean_abs_err_vs_ape": 0.27397245066171544,
+      "mean_bias_vs_plr_obs": 0.11505415039893728,
+      "mean_abs_err_vs_plr_obs": 0.27420819750599107,
+      "mean_se_cr": 0.2518101738786411,
+      "mean_covered_plr_struct": 0.9444444444444445,
+      "mean_covered_plr_obs": 0.9444444444444445,
+      "mean_resid_treat_var": 0.0009378444908709672,
+      "mean_elapsed_sec_per_seg": 6.409508133332969
+    },
+    {
+      "scenario": "S3",
+      "estimator": "M1_Naive_OLS",
+      "mean_bias_vs_plr_struct": -0.4765062481481474,
+      "mean_abs_err_vs_plr_struct": 0.5933068565531414,
+      "mean_bias_vs_ape": -0.4759779825293425,
+      "mean_abs_err_vs_ape": 0.5931185123655954,
+      "mean_bias_vs_plr_obs": -0.4765062481481474,
+      "mean_abs_err_vs_plr_obs": 0.5933068565531414,
+      "mean_se_cr": 0.5407558379541024,
+      "mean_covered_plr_struct": 0.8333333333333334,
+      "mean_covered_plr_obs": 0.8333333333333334,
+      "mean_resid_treat_var": 0.0014801249143259192,
+      "mean_elapsed_sec_per_seg": 0.0010566944515125619
+    },
+    {
+      "scenario": "S3",
+      "estimator": "M2_Adjusted_OLS",
+      "mean_bias_vs_plr_struct": 1.3750701201031765,
+      "mean_abs_err_vs_plr_struct": 1.3750701201031765,
+      "mean_bias_vs_ape": 1.3755983857219816,
+      "mean_abs_err_vs_ape": 1.3755983857219816,
+      "mean_bias_vs_plr_obs": 1.3750701201031765,
+      "mean_abs_err_vs_plr_obs": 1.3750701201031765,
+      "mean_se_cr": 0.3010307909762882,
+      "mean_covered_plr_struct": 0.0,
+      "mean_covered_plr_obs": 0.0,
+      "mean_resid_treat_var": 0.0013142927110573095,
+      "mean_elapsed_sec_per_seg": 0.001800816648432778
+    },
+    {
+      "scenario": "S3",
+      "estimator": "M3_DoubleML_PLR",
+      "mean_bias_vs_plr_struct": 0.28780919080176864,
+      "mean_abs_err_vs_plr_struct": 0.28780919080176864,
+      "mean_bias_vs_ape": 0.28833745642057357,
+      "mean_abs_err_vs_ape": 0.28833745642057357,
+      "mean_bias_vs_plr_obs": 0.28780919080176864,
+      "mean_abs_err_vs_plr_obs": 0.28780919080176864,
+      "mean_se_cr": 0.2804709856995941,
+      "mean_covered_plr_struct": 0.9444444444444445,
+      "mean_covered_plr_obs": 0.9444444444444445,
+      "mean_resid_treat_var": 0.0009490557075402518,
+      "mean_elapsed_sec_per_seg": 7.084225072176196
+    },
+    {
+      "scenario": "S4",
+      "estimator": "M1_Naive_OLS",
+      "mean_bias_vs_plr_struct": -3.9561143651005484,
+      "mean_abs_err_vs_plr_struct": 3.9561143651005484,
+      "mean_bias_vs_ape": -3.954083680240503,
+      "mean_abs_err_vs_ape": 3.954083680240503,
+      "mean_bias_vs_plr_obs": 0.2635524049715643,
+      "mean_abs_err_vs_plr_obs": 0.30850391046191633,
+      "mean_se_cr": 0.33621064176426124,
+      "mean_covered_plr_struct": 0.0,
+      "mean_covered_plr_obs": 0.9444444444444445,
+      "mean_resid_treat_var": 0.002682220001419785,
+      "mean_elapsed_sec_per_seg": 0.0007102944267292818
+    },
+    {
+      "scenario": "S4",
+      "estimator": "M2_Adjusted_OLS",
+      "mean_bias_vs_plr_struct": -3.1270106929957593,
+      "mean_abs_err_vs_plr_struct": 3.1270106929957593,
+      "mean_bias_vs_ape": -3.1249800081357137,
+      "mean_abs_err_vs_ape": 3.1249800081357137,
+      "mean_bias_vs_plr_obs": 1.0926560770763534,
+      "mean_abs_err_vs_plr_obs": 1.0926560770763534,
+      "mean_se_cr": 0.22506078781538671,
+      "mean_covered_plr_struct": 0.0,
+      "mean_covered_plr_obs": 0.0,
+      "mean_resid_treat_var": 0.002526189560052777,
+      "mean_elapsed_sec_per_seg": 0.001697794430785709
+    },
+    {
+      "scenario": "S4",
+      "estimator": "M3_DoubleML_PLR",
+      "mean_bias_vs_plr_struct": -3.907529204623195,
+      "mean_abs_err_vs_plr_struct": 3.907529204623195,
+      "mean_bias_vs_ape": -3.90549851976315,
+      "mean_abs_err_vs_ape": 3.90549851976315,
+      "mean_bias_vs_plr_obs": 0.31213756544891724,
+      "mean_abs_err_vs_plr_obs": 0.31213756544891724,
+      "mean_se_cr": 0.18579552676992886,
+      "mean_covered_plr_struct": 0.0,
+      "mean_covered_plr_obs": 0.6666666666666666,
+      "mean_resid_treat_var": 0.0023358868943024313,
+      "mean_elapsed_sec_per_seg": 4.523951061108771
+    }
+  ]
+}

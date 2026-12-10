@@ -1,0 +1,48 @@
+{
+  "stage": "Stage 5B Integrated Discount Policy Benchmark",
+  "config_tier": "fallback_mid",
+  "replications": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "solver_amendment": {
+    "time_limit": 5.0,
+    "mip_rel_gap": 0.0005,
+    "presolve": true
+  },
+  "p2_conservative_mode": "upper_econ_endpoint",
+  "n_total_rows": 3720,
+  "n_policy_rows": 3240,
+  "n_oracle_ref_rows": 480,
+  "policy_status_counts": {
+    "proven_optimal": 1965,
+    "infeasible": 1216,
+    "feasible_timeout_incumbent": 57,
+    "timeout_no_incumbent": 2
+  },
+  "policy_failure_categories": {
+    "input_feasible_gt_infeasible": 1438,
+    "solver_infeasible": 1216,
+    "feasible_evaluated": 527,
+    "timeout_incumbent_gt_infeasible": 53,
+    "timeout_incumbent_gt_feasible": 4,
+    "solver_timeout_no_incumbent": 2
+  },
+  "n_policy_gt_feasible": 531,
+  "n_policy_regret_het_eligible": 531,
+  "sum_instance_total_sec": 4157.715394399827,
+  "sum_instance_total_hours": 1.154920942888841,
+  "total_wall_sec": 1.0011095001827925,
+  "total_wall_hours": 0.0002780859722729979,
+  "stopped_early_4h_cap": false,
+  "peak_process_wset_mb": 861.40625
+}

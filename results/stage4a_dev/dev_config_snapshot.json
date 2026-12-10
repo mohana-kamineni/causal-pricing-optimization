@@ -1,0 +1,21 @@
+{
+  "stage": "Stage 4A Dev Optimisation Check",
+  "config_tier": "dev",
+  "scenarios": [
+    "S1",
+    "S3"
+  ],
+  "replication_id": 0,
+  "n_solves": 108,
+  "status_counts": {
+    "infeasible": 88,
+    "proven_optimal": 20
+  },
+  "n_verifier_feasible": 20,
+  "max_milp_solve_sec": 0.29263559984974563,
+  "total_milp_solve_sec": 4.984151500510052,
+  "total_script_elapsed_sec": 858.9857242000289,
+  "peak_wset_mb": 356.859375,
+  "p2_conservative_mode": "upper_econ_endpoint",
+  "oracle_or_regret_computed": false
+}

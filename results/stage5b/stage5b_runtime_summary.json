@@ -1,0 +1,12 @@
+{
+  "sum_instance_total_sec": 4157.715394399827,
+  "sum_instance_total_hours": 1.154920942888841,
+  "total_wall_sec": 1.0011095001827925,
+  "total_wall_hours": 0.0002780859722729979,
+  "sum_solver_sec": 2735.675438801525,
+  "sum_val_est_sec": 413.01714889961295,
+  "sum_forecast_sec": 949.7931986001786,
+  "sum_eval_sec": 6.3333545019850135,
+  "total_unique_milp_solves": 3120,
+  "peak_process_wset_mb": 861.40625
+}
